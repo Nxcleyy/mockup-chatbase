@@ -1,0 +1,1151 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ChatBase FESC con Ringo</title>
+<meta name="theme-color" content="#B91C1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
+<style>
+/* App móvil ChatBase FESC: una columna de 440px como máximo; en pantallas grandes se muestra dentro de un marco de teléfono. */
+:root{
+  --red:#DC2626; --red-600:#B91C1C; --red-800:#991B1B; --red-50:#FEF2F2; --red-100:#FEE2E2;
+  --gold:#F59E0B; --gold-600:#B45309; --gold-50:#FEF3C7; --gold-200:#FDE68A;
+  --ink:#0F172A; --muted:#64748B; --soft:#94A3B8; --line:#E7E2E2; --bg:#FAF7F7; --card:#FFFFFF; --slate-100:#F3F0F0;
+  --green:#15803D; --green-50:#DCFCE7; --blue:#2563EB; --blue-50:#EFF6FF; --violet:#7C3AED; --violet-50:#F5F3FF;
+  --shadow:0 2px 10px -3px rgba(15,23,42,.08);
+  --shadow-2:0 12px 28px -10px rgba(185,28,28,.25);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --paws:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cellipse cx='6' cy='9' rx='2.3' ry='3'/%3E%3Cellipse cx='10' cy='5.5' rx='2.3' ry='3'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.3' ry='3'/%3E%3Cellipse cx='18.5' cy='9' rx='2.3' ry='3'/%3E%3Cpath d='M12.2 11c-3.2 0-6.2 4-6.2 6.6 0 1.9 1.5 2.9 3.2 2.9 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.7 0 3.2-1 3.2-2.9 0-2.6-3-6.6-6.2-6.6z'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='%23DC2626' fill-opacity='0.05'%3E%3Cuse href='%23p' transform='translate(24 30) rotate(-20 12 12) scale(1.6)'/%3E%3Cuse href='%23p' transform='translate(140 118) rotate(25 12 12) scale(1.3)'/%3E%3Cuse href='%23p' transform='translate(62 160) rotate(-8 12 12)'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:#7F1D1D;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";font-variation-settings:"FILL" 0,"wght" 500,"GRAD" 0,"opsz" 24;user-select:none}
+.ms.fill{font-variation-settings:"FILL" 1,"wght" 500,"GRAD" 0,"opsz" 24}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid rgba(220,38,38,.45);outline-offset:2px}
+
+/* ---- escenario: en celular la app ocupa todo; en escritorio va en un marco de teléfono ---- */
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;background:radial-gradient(900px circle at 20% 10%,#EF4444,transparent 60%),radial-gradient(700px circle at 90% 90%,#F59E0B33,transparent 60%),var(--paws),#991B1B;background-size:auto,auto,220px,auto}
+.pitch{display:none;color:#fff;max-width:380px}
+.pitch .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FDE68A;border:1px solid rgba(253,230,138,.5);border-radius:999px;padding:4px 10px}
+.pitch h1{font-size:40px;line-height:1.05;letter-spacing:-.03em;margin:14px 0 12px;text-wrap:balance}
+.pitch p{font-size:16px;line-height:1.55;opacity:.9;margin:0 0 10px}
+.pitch small{display:block;opacity:.7;font-size:12.5px;margin-top:18px}
+.app{position:relative;width:100%;height:100vh;height:100dvh;max-width:440px;background:var(--bg);display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:hidden}
+@media (min-width:700px){
+  .stage{padding:20px}
+  .app{height:min(900px,calc(100dvh - 40px));border-radius:38px;border:10px solid #1F1213;box-shadow:0 40px 80px -20px rgba(0,0,0,.55)}
+}
+@media (min-width:1000px){ .pitch{display:block} }
+
+/* ---- pantallas ---- */
+.screen{display:none;min-height:0;min-width:0;grid-row:1;flex-direction:column;background:var(--bg)}
+.screen.on{display:flex}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pad{padding:16px max(16px,env(safe-area-inset-left,0px)) 20px max(16px,env(safe-area-inset-right,0px))}
+.topbar{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.topbar small{display:block;font-size:12px;color:var(--muted)}
+.topbar .grow{flex:1;min-width:0}
+.ringo-av{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--red-100);border:2px solid #fff;box-shadow:0 0 0 2px var(--red)}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--muted)}
+.icon-btn:active{background:var(--slate-100)}
+.pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-600);background:var(--gold-50);border:1px solid var(--gold-200);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
+
+/* ---- Inicio ---- */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:18px;color:#fff;background:radial-gradient(circle at 85% 20%,#F87171,#DC2626 45%,#991B1B);box-shadow:var(--shadow-2);display:grid;grid-template-columns:1fr 112px;gap:12px;align-items:center}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--paws);background-size:180px;filter:brightness(6) saturate(0);opacity:.8;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .crown{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 9px}
+.hero h1{margin:8px 0 6px;font-size:23px;line-height:1.12;letter-spacing:-.02em}
+.hero p{margin:0 0 12px;font-size:13.5px;line-height:1.45;opacity:.95}
+.hero .photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:4px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(0,0,0,.25);background:#7F1D1D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.btn-white{background:#fff;color:var(--red-600)}
+.btn-red{background:linear-gradient(135deg,var(--red),var(--red-600));color:#fff;box-shadow:0 8px 16px -8px rgba(220,38,38,.6)}
+.btn-soft{background:var(--red-50);color:var(--red-600);border:1px solid rgba(220,38,38,.18)}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 2px 10px}
+.section-h h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.section-h button{font-size:12.5px;font-weight:700;color:var(--red-600)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.starter{padding:14px}
+.starter-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.starter-h .ic{width:38px;height:38px;border-radius:12px;background:var(--gold-50);color:var(--gold-600);display:grid;place-items:center}
+.starter-h b{font-size:15px}
+.starter-h small{display:block;font-size:12px;color:var(--muted)}
+.progress{height:6px;border-radius:99px;background:var(--slate-100);overflow:hidden;margin:4px 0 8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .3s}
+.check{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-top:1px dashed var(--line)}
+.check:first-of-type{border-top:0}
+.check input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border-radius:7px;border:2px solid #D6CFCF;display:grid;place-items:center;cursor:pointer;transition:.15s}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked::after{content:"✓";color:#fff;font-size:14px;font-weight:800}
+.check label{flex:1;font-size:13.5px;line-height:1.4;cursor:pointer}
+.check input:checked+label{color:var(--muted);text-decoration:line-through}
+.check button{flex:none;font-size:12px;font-weight:700;color:var(--red-600);padding:2px 4px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:13px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.cat:active{transform:scale(.98)}
+.cat .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center}
+.cat b{font-size:14px;line-height:1.2}
+.cat small{font-size:11.5px;color:var(--muted)}
+.t-red{background:var(--red-50);color:var(--red)} .t-gold{background:var(--gold-50);color:var(--gold-600)} .t-blue{background:var(--blue-50);color:var(--blue)} .t-green{background:#ECFDF5;color:#059669} .t-violet{background:var(--violet-50);color:var(--violet)} .t-slate{background:var(--slate-100);color:#475569}
+.qlist{display:flex;flex-direction:column}
+.qrow{display:flex;align-items:center;gap:12px;padding:13px 14px;text-align:left;border-top:1px solid var(--line);font-size:14px;font-weight:600;width:100%}
+.qrow:first-child{border-top:0}
+.qrow .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.qrow .ic .ms{font-size:18px}
+.qrow span.t{flex:1;min-width:0}
+.qrow .chev{color:var(--soft)}
+.note{font-size:11.5px;color:var(--muted);text-align:center;margin:18px 8px 4px;line-height:1.45}
+
+/* ---- Guía ---- */
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 12px;box-shadow:var(--shadow)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;padding:12px 0}
+.chipbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.fchip.on{background:var(--red);border-color:var(--red);color:#fff}
+.gsec h4{margin:18px 4px 8px;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:30px 10px}
+
+/* ---- Chat ---- */
+#chat .scroll{background:var(--paws),var(--bg);background-size:220px,auto}
+.thread{padding:14px max(12px,env(safe-area-inset-left,0px)) 10px max(12px,env(safe-area-inset-right,0px))}
+.msg{display:flex;flex-direction:column;margin:12px 0;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}}
+.meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin:0 0 5px 2px}
+.meta img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.meta b{color:var(--ink);font-size:12.5px}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:12px 14px;box-shadow:var(--shadow);font-size:14.5px;line-height:1.5;max-width:100%}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin-bottom:0}
+.msg.user{align-items:flex-end}
+.msg.user .bubble{background:linear-gradient(135deg,var(--red),var(--red-600));color:#fff;border:0;border-radius:18px 18px 5px 18px;max-width:86%;white-space:pre-wrap;word-break:break-word;font-weight:500}
+.answer h3{display:none;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:800}
+.answer h3 .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}
+.answer h3 .ic .ms{font-size:17px}
+.steps{list-style:none;counter-reset:s;margin:4px 0 10px;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:14px;line-height:1.45}
+.steps li::before{content:counter(s);width:22px;height:22px;border-radius:7px;background:var(--red-50);color:var(--red);font-weight:800;font-size:12px;display:grid;place-items:center;border:1px solid rgba(220,38,38,.18)}
+.ai-list{margin:0 0 8px;padding-left:20px}
+.tip{background:var(--gold-50);border:1px solid var(--gold-200);border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.45;color:#78350F;margin:0 0 10px}
+.tip summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:700}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary .chev{margin-left:auto;font-size:18px;transition:transform .2s}
+.tip[open] summary .chev{transform:rotate(180deg)}
+.tip p{margin:6px 0 0}
+.official{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,var(--red-50),#fff);border:1px solid rgba(220,38,38,.22);margin-top:4px}
+.official>div{flex:1;min-width:0}
+.official .lbl{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--red)}
+.official b{display:block;font-size:14px;margin:1px 0}
+.official small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.official a{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--red-600));color:#fff;text-decoration:none}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.rating button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600}
+.rating button .ms{font-size:15px}
+.rating button.sel{background:var(--red);border-color:var(--red);color:#fff}
+.rating .ack{flex-basis:100%;color:var(--green);font-weight:600}
+.again{display:none;align-items:center;gap:6px;margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--red-600)}
+.again .ms{font-size:16px}
+.msg.old .answer>p.intro,.msg.old .answer .info,.msg.old .answer .steps,.msg.old .answer .tip,.msg.old .answer .rating{display:none}
+.msg.old .answer h3{display:flex}
+.msg.old .again{display:inline-flex}
+.channels{margin-top:10px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.channels .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,var(--red),var(--red-800));color:#fff}
+.channels .hd small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.85}
+.channels .hd b{font-size:14px}
+.channels .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--slate-100);text-decoration:none}
+.channels .row:first-of-type{border-top:0}
+.channels .row .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.channels .row .ic .ms{font-size:19px}
+.channels .row div{flex:1;min-width:0}
+.channels .row b{display:block;font-size:13.5px}
+.channels .row small{font-size:12px;color:var(--muted);user-select:text}
+.channels .row .go{color:var(--soft);font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chips.used{display:none}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(220,38,38,.22);background:#fff;color:var(--red-600);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)}
+.chip .ms{font-size:16px}
+.typing{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--red);opacity:.3;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.sys{text-align:center;margin:4px 0 10px}
+.sys span{display:inline-block;font-size:11px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.compose{padding:8px 10px 10px;background:linear-gradient(to top,var(--bg) 70%,rgba(250,247,247,0));}
+.sugg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px}
+.sugg::-webkit-scrollbar{display:none}
+.sugg .chip{flex:none;white-space:nowrap}
+.box{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -12px rgba(15,23,42,.18)}
+.box:focus-within{border-color:rgba(220,38,38,.45)}
+.box textarea{flex:1;min-width:0;border:0;outline:0;resize:none;overflow-y:hidden;background:none;font:inherit;font-size:15.5px;line-height:1.4;padding:9px 0;max-height:120px;color:var(--ink)}
+.send{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--red-600));color:#fff}
+.send:disabled{background:#F3B4B4}
+.compose small{display:block;text-align:center;font-size:10.5px;color:var(--soft);margin-top:6px}
+
+/* ---- Contacto ---- */
+.info-card{padding:14px;margin-bottom:12px}
+.info-card h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}
+.info-card p{margin:0;font-size:13.5px;line-height:1.5;color:#334155}
+.copy{margin-left:auto;font-size:12px;font-weight:700;color:var(--red-600);padding:4px 6px}
+
+/* ---- barra inferior ---- */
+.tabbar{grid-row:2;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--soft);padding:4px 0}
+.tab .ms{font-size:24px}
+.tab.on{color:var(--red-600)}
+.tab.on .ms{font-variation-settings:"FILL" 1,"wght" 600,"GRAD" 0,"opsz" 24}
+.tab.ringo{margin-top:-24px}
+.tab.ringo img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:4px solid #fff;box-shadow:0 0 0 2px var(--red),0 10px 20px -6px rgba(220,38,38,.6);background:var(--red-100)}
+.tab.ringo.on span{color:var(--red-600)}
+
+/* ---- Ringo cartoon animado ---- */
+.rg-av{position:relative;display:inline-block;flex:none;border-radius:50%;overflow:hidden;background:#DC2626;line-height:0;vertical-align:middle}
+.rg-av svg{width:100%;height:100%;display:block}
+.rg-av .rg-head,.rg-av .rg-ear,.rg-av .rg-eyes,.rg-av .rg-look,.rg-av .rg-tongue,.rg-av .rg-crown{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.rg-head{transform-origin:100px 150px}.rg-ear-l{transform-origin:80px 80px}.rg-ear-r{transform-origin:120px 80px}
+.rg-eyes{transform-origin:100px 104px}.rg-tongue{transform-origin:100px 145px}.rg-crown{transform-origin:100px 68px}
+.rg-av.live .rg-eyes{animation:rg-blink 5s infinite}
+.rg-av.live .rg-tongue{animation:rg-pant .7s ease-in-out infinite}
+.rg-av.live .rg-ear-l{animation:rg-twitch 7s infinite}
+.rg-av.live .rg-head{animation:rg-idle 6s ease-in-out infinite}
+@keyframes rg-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes rg-pant{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.1)}}
+@keyframes rg-twitch{0%,86%,94%,100%{transform:rotate(0)}90%{transform:rotate(12deg)}}
+@keyframes rg-idle{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes rg-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-7%) rotate(-3deg)}}
+.rg-av[data-mood=listen] .rg-head{animation:none;transform:rotate(-8deg)}
+.rg-av[data-mood=listen] .rg-ear-l{animation:none;transform:rotate(14deg)}
+.rg-av[data-mood=listen] .rg-ear-r{transform:rotate(-14deg)}
+.rg-av[data-mood=think] .rg-head{animation:none;transform:rotate(9deg)}
+.rg-av[data-mood=think] .rg-look{transform:translate(3px,-4px)}
+.rg-av[data-mood=think] .rg-tongue{animation:none;transform:scaleY(.35)}
+.rg-av[data-mood=happy] svg{animation:rg-hop .45s ease 2}
+.rg-av[data-mood=happy] .rg-eyes{animation:none;transform:scaleY(.5)}
+.rg-av[data-mood=happy] .rg-tongue{animation:rg-pant .25s infinite}
+.rg-av[data-mood=happy] .rg-ear-l{animation:none;transform:rotate(14deg)}
+.rg-av[data-mood=happy] .rg-ear-r{transform:rotate(-14deg)}
+.rg-av[data-mood=sad] .rg-head{animation:none;transform:rotate(-4deg) translateY(4px)}
+.rg-av[data-mood=sad] .rg-ear-l{animation:none;transform:rotate(-26deg)}
+.rg-av[data-mood=sad] .rg-ear-r{transform:rotate(26deg)}
+.rg-av[data-mood=sad] .rg-tongue{animation:none;transform:scaleY(.2)}
+.rg-av[data-mood=sad] .rg-look{transform:translateY(3px)}
+.rg-av[data-mood=sad] .rg-crown{transform:rotate(-10deg)}
+.pet{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.rg-av *,.rg-av svg{animation:none!important}.screen.on{animation:none!important}}
+
+/* ---- transiciones, avisos y efectos ---- */
+.screen.on{animation:screenIn .28s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast{position:absolute;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;background:#1F1213;color:#fff;border-radius:18px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);font-size:13.5px;line-height:1.4;transform:translateY(16px) scale(.97);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{transform:none;opacity:1}
+.toast .rg-av{width:40px;height:40px}
+.fx{position:fixed;z-index:60;pointer-events:none;font-size:20px;line-height:1;will-change:transform,opacity}
+.hero-ringo{position:relative;justify-self:center;border-radius:50%;padding:0}
+.hero-ringo .rg-av{width:112px;height:112px;border:4px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hero-ringo .hint{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:800;color:var(--red-600);background:#fff;border-radius:999px;padding:3px 9px;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-3px)}}
+.badge{display:none;align-items:center;gap:6px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--gold-50);border:1px solid var(--gold-200);color:#78350F;font-size:12.5px;font-weight:700}
+.badge.on{display:flex}
+.check.pop{animation:checkPop .35s ease}
+@keyframes checkPop{50%{transform:scale(1.03)}}
+
+/* ---- Datos de Ringo (carrusel) ---- */
+.tips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}
+.tips::-webkit-scrollbar{display:none}
+.tipc{flex:0 0 80%;scroll-snap-align:center;padding:14px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#FFFBEB,#fff 60%)}
+.tipc .lbl{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-600)}
+.tipc p{margin:0;font-size:13.5px;line-height:1.45;flex:1}
+.tipc button{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--red-600)}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:2px}
+.dots i{width:6px;height:6px;border-radius:99px;background:#E2D9D9;transition:.2s}
+.dots i.on{width:16px;background:var(--red)}
+.typing .rg-av{width:26px;height:26px}
+.tab.ringo .rg-av{width:58px;height:58px;border:4px solid #fff;box-shadow:0 0 0 2px var(--red),0 10px 20px -6px rgba(220,38,38,.6)}
+</style>
+<div class="stage">
+  <aside class="pitch" aria-hidden="true">
+    <span class="tag">Prototipo · App móvil</span>
+    <h1>ChatBase FESC con Ringo 👑</h1>
+    <p>El asistente virtual que acompaña a los estudiantes nuevos de la Fundación de Estudios Superiores Comfanorte desde el primer día.</p>
+    <p>Respuestas automáticas sobre trámites, plataformas, vida universitaria y canales oficiales, las 24 horas.</p>
+    <small>Proyecto académico del semillero de Ingeniería de Software. No es la app oficial de la institución.</small>
+  </aside>
+
+  <div class="app" id="app">
+    <!-- ============ INICIO ============ -->
+    <section class="screen on" id="home" aria-label="Inicio">
+      <header class="topbar">
+        <span class="rg-av ringo-av live pet" data-r role="img" aria-label="Ringo, mascota de la FESC"></span>
+        <div class="grow"><h2 id="hello">¡Hola! 👋</h2><small>Te damos la bienvenida a la FESC</small></div>
+        <span class="pill">Prototipo</span>
+      </header>
+      <div class="scroll"><div class="pad">
+        <div class="hero">
+          <div>
+            <span class="crown"><span class="ms fill" style="font-size:14px;color:#FDE68A">workspace_premium</span>El verdadero dueño de la FESC</span>
+            <h1>¡Guau! Soy Ringo</h1>
+            <p>Tu guía para la vida en la FESC. Pregúntame lo que sea, sobre todo si recién llegas.</p>
+            <button class="btn btn-white" data-go="chat"><span class="ms fill">chat</span>Hablar con Ringo</button>
+          </div>
+          <button class="hero-ringo pet" type="button" aria-label="Acariciar a Ringo"><span class="rg-av live" data-r></span><span class="hint" id="petHint">¡Tócame! 🐾</span></button>
+        </div>
+
+        <div class="section-h"><h3>¿Recién llegas? Empieza aquí</h3></div>
+        <div class="card starter">
+          <div class="starter-h"><span class="ic"><span class="ms fill">rocket_launch</span></span><div><b>Tus primeros pasos</b><small id="progressTxt">0 de 5 listos</small></div></div>
+          <div class="progress"><i id="progressBar"></i></div>
+          <div id="checklist"></div>
+          <div class="badge" id="badge"><span class="ms fill" style="color:var(--gold-600)">military_tech</span>¡Insignia desbloqueada: Manada FESC! 👑</div>
+        </div>
+
+        <div class="section-h"><h3>Datos de Ringo</h3><button type="button" id="tipNext">Desliza →</button></div>
+        <div class="tips" id="tips"></div><div class="dots" id="tipDots"></div>
+
+        <div class="section-h"><h3>Explora por tema</h3><button data-go="guide">Ver todo</button></div>
+        <div class="cats" id="cats"></div>
+
+        <div class="section-h"><h3>Lo que más preguntan los nuevos</h3></div>
+        <div class="card qlist" id="popular"></div>
+
+        <p class="note">Prototipo académico del semillero de Ingeniería de Software. Ringo da orientación general: confirma siempre en los canales oficiales de la FESC.</p>
+      </div></div>
+    </section>
+
+    <!-- ============ GUÍA ============ -->
+    <section class="screen" id="guide" aria-label="Guía de temas">
+      <header class="topbar"><div class="grow"><h2>Guía del estudiante</h2><small id="guideCount"></small></div></header>
+      <div class="scroll"><div class="pad">
+        <label class="search"><span class="ms" style="color:var(--soft)">search</span><span class="sr">Buscar en la guía</span><input id="guideSearch" type="search" placeholder="Busca: notas, carné, SIPAES…" autocomplete="off"></label>
+        <div class="chipbar" id="guideFilters"></div>
+        <div id="guideList"></div>
+      </div></div>
+    </section>
+
+    <!-- ============ CHAT ============ -->
+    <section class="screen" id="chat" aria-label="Chat con Ringo">
+      <header class="topbar">
+        <span class="rg-av ringo-av live pet" data-r aria-hidden="true"></span>
+        <div class="grow"><h2>Ringo</h2><small><span class="dot"></span><span id="aiMode">En línea · Respuestas automáticas</span></small></div>
+        <button class="icon-btn" id="newChat" aria-label="Nueva conversación"><span class="ms">edit_square</span></button>
+      </header>
+      <div class="scroll" id="scroll"><div class="thread" id="thread" aria-live="polite"></div></div>
+      <div class="compose">
+        <div class="sugg" id="sugg"></div>
+        <form class="box" id="form" autocomplete="off">
+          <label for="input" class="sr">Escribe tu pregunta para Ringo</label>
+          <textarea id="input" rows="1" placeholder="Pregúntale a Ringo… 🐾"></textarea>
+          <button class="send" id="send" type="submit" aria-label="Enviar" disabled><span class="ms fill">send</span></button>
+        </form>
+        <small>Orientación general · Sin datos personales · Ley 1581 de 2012</small>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="screen" id="contact" aria-label="Contacto">
+      <header class="topbar"><div class="grow"><h2>Contacto oficial</h2><small>Habla con una persona de la FESC</small></div></header>
+      <div class="scroll"><div class="pad" id="contactBody"></div></div>
+    </section>
+
+    <!-- ============ PERFIL / ACERCA ============ -->
+    <section class="screen" id="about" aria-label="Acerca de">
+      <header class="topbar"><div class="grow"><h2>Acerca de</h2><small>ChatBase FESC</small></div></header>
+      <div class="scroll"><div class="pad">
+        <div class="card info-card" style="text-align:center">
+          <span class="rg-av live pet" data-r role="img" aria-label="Ringo" style="width:120px;height:120px;border:4px solid #fff;box-shadow:0 0 0 3px var(--red)"></span>
+          <h4 style="justify-content:center;margin-top:12px;font-size:18px">Ringo 👑</h4>
+          <p>La mascota de la FESC: un perro mestizo de pastor alemán, de pelaje negro y fuego, a quien muchos llaman <b>el verdadero dueño de la FESC</b>. Si alguna vez estudiaste o trabajaste aquí, seguramente te cruzaste con él.</p>
+        </div>
+        <div class="card info-card"><h4><span class="ms" style="color:var(--red)">science</span>El proyecto</h4><p>ChatBase FESC es un prototipo del semillero de investigación de Ingeniería de Software (segundo semestre). Busca reunir en un solo lugar la orientación sobre trámites y servicios que hoy está dispersa en el portal.</p></div>
+        <div class="card info-card"><h4><span class="ms" style="color:var(--red)">lock</span>Privacidad</h4><p>Ringo no pide ni guarda datos personales (Ley 1581 de 2012). Para notas, saldos o información privada usa SIPAES o los canales oficiales.</p></div>
+        <div class="card info-card"><h4><span class="ms" style="color:var(--red)">info</span>Aviso</h4><p>Este es un prototipo académico y no es la app oficial de la institución. La información es orientación general: confírmala siempre en <a href="https://www.fesc.edu.co/portal/" target="_blank" rel="noopener">www.fesc.edu.co</a>.</p></div>
+      </div></div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="rg-av live" data-r></span><span id="toastTxt"></span></div>
+
+    <nav class="tabbar" aria-label="Navegación">
+      <button class="tab on" data-go="home"><span class="ms">home</span>Inicio</button>
+      <button class="tab" data-go="guide"><span class="ms">menu_book</span>Guía</button>
+      <button class="tab ringo" data-go="chat" aria-label="Chat con Ringo"><span class="rg-av live" data-r></span><span>Ringo</span></button>
+      <button class="tab" data-go="contact"><span class="ms">support_agent</span>Contacto</button>
+      <button class="tab" data-go="about"><span class="ms">pets</span>Acerca</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const PORTAL = 'https://www.fesc.edu.co/portal/';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const RINGO_SVG = `<svg class="rg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ringo"><circle class="rg-bg" cx="100" cy="100" r="100" fill="#DC2626"/><g fill="#fff" opacity=".1"><ellipse cx="30" cy="150" rx="9" ry="11"/><ellipse cx="170" cy="60" rx="7" ry="9"/></g><g class="rg-body"><path d="M34 204C36 172 60 156 100 156s64 16 66 48z" fill="#C47A3A"/><path d="M34 204c2-26 16-40 36-44l-6 44z" fill="#2B1A10"/><path d="M166 204c-2-26-16-40-36-44l6 44z" fill="#2B1A10"/><path d="M78 204c2-22 10-34 22-34s20 12 22 34z" fill="#E0A464"/></g><g class="rg-head"><g class="rg-ear rg-ear-l"><path d="M68 94C48 88 28 72 18 46c26-8 54 4 72 26z" fill="#2B1A10"/><path d="M66 86C52 80 38 70 30 54c18-2 38 6 50 20z" fill="#8A5530"/></g><g class="rg-ear rg-ear-r"><path d="M132 94c20-6 40-22 50-48-26-8-54 4-72 26z" fill="#2B1A10"/><path d="M134 86c14-6 28-16 36-32-18-2-38 6-50 20z" fill="#8A5530"/></g><path d="M100 58c34 0 55 24 55 54 0 29-23 49-55 49s-55-20-55-49c0-30 21-54 55-54z" fill="#C47A3A"/><ellipse cx="60" cy="128" rx="15" ry="17" fill="#D99050"/><ellipse cx="140" cy="128" rx="15" ry="17" fill="#D99050"/><path d="M72 66c14-8 42-8 56 0-6 16-16 26-21 54h-14c-5-28-15-38-21-54z" fill="#2B1A10"/><ellipse cx="78" cy="91" rx="7.5" ry="4.2" fill="#ECB577"/><ellipse cx="122" cy="91" rx="7.5" ry="4.2" fill="#ECB577"/><path d="M73 130c0-16 13-24 27-24s27 8 27 24c0 17-12 26-27 26s-27-9-27-26z" fill="#A39A92"/><ellipse cx="100" cy="119" rx="17" ry="9" fill="#BEB6AE"/><path d="M93 100h14l-2 20h-10z" fill="#3A2416"/><g class="rg-eyes"><circle cx="80" cy="104" r="9.5" fill="#1B0F08"/><circle cx="120" cy="104" r="9.5" fill="#1B0F08"/><g class="rg-look"><circle cx="80" cy="104" r="7.2" fill="#6B3A1A"/><circle cx="120" cy="104" r="7.2" fill="#6B3A1A"/><circle cx="80" cy="104" r="4.3" fill="#0D0705"/><circle cx="120" cy="104" r="4.3" fill="#0D0705"/><circle cx="82.8" cy="101.2" r="2.5" fill="#fff"/><circle cx="122.8" cy="101.2" r="2.5" fill="#fff"/><circle cx="77.8" cy="107" r="1.1" fill="#fff"/><circle cx="117.8" cy="107" r="1.1" fill="#fff"/></g></g><ellipse cx="64" cy="126" rx="7" ry="4" fill="#F28B8B" opacity=".4"/><ellipse cx="136" cy="126" rx="7" ry="4" fill="#F28B8B" opacity=".4"/><path d="M79 139c8 7 15 4 21 0 6 4 13 7 21 0 0 16-9 24-21 24s-21-8-21-24z" fill="#4A1418"/><g class="rg-tongue"><path d="M88 147c0-5 24-5 24 0v24c0 11-24 11-24 0z" fill="#F07C8C"/><path d="M100 150v18" stroke="#D9576B" stroke-width="2.4" stroke-linecap="round"/></g><path d="M100 135v5" stroke="#141010" stroke-width="2.6" stroke-linecap="round"/><path d="M87 124c0-7 26-7 26 0 0 8-8 12-13 12s-13-4-13-12z" fill="#141010"/><ellipse cx="94.5" cy="122" rx="4.2" ry="2" fill="#fff" opacity=".45"/><g class="rg-crown"><path d="M68 68 64 38l9 14 9-18 9 16 9-24 9 24 9-16 9 18 9-14-4 30z" fill="#F5B82E" stroke="#B9800F" stroke-width="2" stroke-linejoin="round"/><rect x="65" y="59" width="70" height="12" rx="4" fill="#E9A520" stroke="#B9800F" stroke-width="2"/><path d="M72 62.5h56" stroke="#FFE08A" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="64" cy="37" r="4" fill="#FFD45C" stroke="#B9800F" stroke-width="1.6"/><circle cx="82" cy="33" r="4" fill="#FFD45C" stroke="#B9800F" stroke-width="1.6"/><circle cx="100" cy="25" r="4.5" fill="#FFD45C" stroke="#B9800F" stroke-width="1.6"/><circle cx="118" cy="33" r="4" fill="#FFD45C" stroke="#B9800F" stroke-width="1.6"/><circle cx="136" cy="37" r="4" fill="#FFD45C" stroke="#B9800F" stroke-width="1.6"/><ellipse cx="100" cy="65" rx="5.5" ry="4.6" fill="#D6283A" stroke="#8E1422" stroke-width="1.2"/><circle cx="82" cy="65" r="3.6" fill="#2F5FD0" stroke="#1B3A86" stroke-width="1.2"/><circle cx="118" cy="65" r="3.6" fill="#2F5FD0" stroke="#1B3A86" stroke-width="1.2"/><circle cx="98.4" cy="63.4" r="1.3" fill="#fff" opacity=".8"/></g></g></svg>`;
+const RINGO_URI = 'data:image/svg+xml,' + encodeURIComponent(RINGO_SVG);
+$$('[data-r]').forEach(n => { n.innerHTML = RINGO_SVG; });
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+/* =====================================================================
+   BASE DE CONOCIMIENTO · pensada para quien llega a la FESC sin saber nada.
+   Solo información pública o de conocimiento general en Colombia; lo que
+   depende de la institución se marca como "confírmalo" y se remite al canal.
+   ===================================================================== */
+const CATS = {
+  inicio:   { name:'Primeros pasos',        icon:'rocket_launch',  tone:'t-gold' },
+  academico:{ name:'Vida académica',        icon:'school',         tone:'t-blue' },
+  tramites: { name:'Trámites y solicitudes', icon:'description',   tone:'t-violet' },
+  pagos:    { name:'Pagos y financiación',  icon:'payments',       tone:'t-green' },
+  plataformas:{ name:'Plataformas',         icon:'devices',        tone:'t-red' },
+  campus:   { name:'Vida universitaria',    icon:'diversity_3',    tone:'t-slate' },
+  admisiones:{ name:'Admisiones',           icon:'how_to_reg',     tone:'t-gold' },
+  contacto: { name:'Contacto',              icon:'support_agent',  tone:'t-red' }
+};
+const KB = [
+/* ---------- Primeros pasos ---------- */
+{ id:'nuevo', cat:'inicio', icon:'rocket_launch', short:'Por dónde empiezo', doing:'arrancar con buen pie en la FESC',
+  q:'Soy nuevo en la FESC, ¿por dónde empiezo?',
+  kw:['nuevo','nueva','empiezo','empezar','comenzar','primer semestre','primiparo','primipara','recien','admitido','admitida','llegue','primeros pasos','primer dia','arrancar','orientacion'],
+  steps:['Activa tu acceso a <b>SIPAES</b> con el usuario que te entregó la FESC: ahí ves tu horario, tus notas y tus recibos.','Revisa tu <b>correo institucional</b> (@fesc.edu.co): por ahí llegan los avisos importantes.','Abre el <b>calendario académico</b> y anota las fechas de clases, parciales y pagos.','Entra al <b>aula virtual</b> y confirma que te aparezcan tus cursos.','Ubica tu sede y tus salones, y pregunta en tu programa por la jornada de <b>inducción</b>.'],
+  tip:'No hay preguntas tontas: si algo no lo entiendes, pregúntame a mí o a la dirección de tu programa.',
+  link:{ label:'Portal FESC', path:'Portal → página de inicio' }, related:['sipaes','calendario','correo'] },
+{ id:'fesc', cat:'inicio', icon:'account_balance', short:'Qué es la FESC', doing:'conocer la FESC',
+  q:'¿Qué es la FESC?',
+  kw:['que es la fesc','fesc','institucion','fundacion','comfanorte','tecnologica','quienes somos','historia'],
+  info:'La <b>Fundación de Estudios Superiores Comfanorte (FESC)</b> es una institución de educación superior privada y sin ánimo de lucro, de carácter tecnológico. Ofrece programas por <b>ciclos propedéuticos</b> en modalidad presencial, a distancia y virtual, con sedes en <b>Cúcuta</b> y en la <b>Provincia de Ocaña</b> (Norte de Santander).',
+  tip:'En el menú <b>¿Quiénes somos?</b> del portal encuentras la misión, la visión y la historia de la institución.',
+  link:{ label:'¿Quiénes somos?', path:'Portal → ¿Quiénes somos?' }, related:['ciclos','modalidades'] },
+{ id:'ciclos', cat:'inicio', icon:'stairs', short:'Ciclos propedéuticos', doing:'entender los ciclos propedéuticos',
+  q:'¿Qué son los ciclos propedéuticos?',
+  kw:['ciclos','ciclo','propedeuticos','propedeutico','tecnico','tecnologo','tecnologia','profesional','niveles','titulos','escalonado'],
+  info:'Es una forma de estudiar <b>por etapas</b>: primero un nivel <b>técnico profesional</b>, luego <b>tecnológico</b> y después <b>profesional universitario</b>. Cada ciclo te da un título y te prepara para el siguiente, así puedes empezar a trabajar mientras sigues avanzando.',
+  tip:'Pregunta en tu programa cuántos semestres tiene cada ciclo y qué título obtienes en cada uno.',
+  link:{ label:'Programas', path:'Portal → Programas' }, related:['admisiones','grado'] },
+{ id:'modalidades', cat:'inicio', icon:'devices', short:'Modalidades y jornadas', doing:'conocer las modalidades de estudio',
+  q:'¿Qué modalidades y jornadas hay?',
+  kw:['modalidad','modalidades','presencial','distancia','online','en linea virtual','jornada','jornadas','nocturna','diurna','fines de semana','sabados'],
+  info:'La FESC ofrece programas en modalidad <b>presencial</b>, <b>a distancia</b> y <b>virtual</b>. Las jornadas (diurna, nocturna o fines de semana) dependen de cada programa y sede.',
+  tip:'Confirma la jornada exacta de tu programa con Admisiones antes de inscribirte.',
+  link:{ label:'Programas', path:'Portal → Programas → Pregrado → Modalidad' }, related:['admisiones','horario'] },
+{ id:'correo', cat:'inicio', icon:'mail', short:'Correo institucional', doing:'usar tu correo institucional',
+  q:'¿Tengo correo institucional?',
+  kw:['correo','correos','email','e-mail','mail','institucional','outlook','gmail','cuenta institucional','buzon de correo'],
+  info:'Los estudiantes de la FESC usan un <b>correo institucional</b> con dominio <b>@fesc.edu.co</b>. Por ahí llegan avisos de tu programa y de tus docentes, y es el canal formal para escribirles.',
+  steps:['Revisa los datos de acceso que te entregó la FESC al matricularte.','Inicia sesión y cambia la contraseña si es tu primer ingreso.','Si no lo recibiste o no puedes entrar, comunícate con la FESC por los canales oficiales.'],
+  tip:'Escríbele a tus profesores siempre desde el correo institucional: es más formal y queda registro.',
+  link:{ label:'Portal FESC', path:'Portal → Soy FESC' }, related:['docente','nuevo'] },
+{ id:'induccion', cat:'inicio', icon:'celebration', short:'Inducción', doing:'saber sobre la inducción',
+  q:'¿Hay inducción para estudiantes nuevos?',
+  kw:['induccion','bienvenida','semana de induccion','recorrido','conocer el campus','charla de bienvenida'],
+  info:'Las instituciones de educación superior suelen hacer una <b>jornada de inducción</b> para nuevos estudiantes: te presentan el programa, las plataformas, el reglamento y los servicios de bienestar.',
+  steps:['Revisa tu correo institucional y el calendario académico en las semanas antes de clases.','Pregunta en la dirección de tu programa la fecha y el lugar de la inducción.'],
+  link:{ label:'Calendario académico', path:'Portal → Calendario académico' }, related:['nuevo','calendario'] },
+
+/* ---------- Admisiones ---------- */
+{ id:'admisiones', cat:'admisiones', icon:'how_to_reg', short:'Programas e inscripción', doing:'conocer los programas e inscribirte',
+  q:'¿Qué programas ofrece la FESC y cómo me inscribo?',
+  kw:['programas','programa','carreras','carrera','inscripcion','inscribirme','inscribo','admisiones','admision','requisitos','pregrado','aspirante','estudiar','ofrece','ingenieria','software','diseno grafico','administracion','plan de estudios','pensum'],
+  steps:['En el menú <b>Programas</b> elige el nivel, la modalidad y el programa que te interesa.','Revisa el plan de estudios.','Pulsa el botón rojo <b>Inscribirse</b> y diligencia el formulario.','Ten a mano lo que suele pedirse: documento de identidad, resultados de la prueba Saber 11 y diploma o acta de bachiller. Admisiones te confirma la lista exacta.'],
+  tip:'Entre los programas están Ingeniería de Software y Diseño Gráfico, entre otros. La oferta completa está en el portal.',
+  link:{ label:'Programas y admisiones', path:'Portal → Programas / Admisiones' }, related:['ciclos','financiacion','modalidades'] },
+{ id:'saber11', cat:'admisiones', icon:'quiz', short:'Prueba Saber 11', doing:'saber sobre la prueba Saber 11',
+  q:'¿Necesito la prueba Saber 11 para entrar?',
+  kw:['saber 11','saber once','icfes','prueba de estado','puntaje icfes','resultados icfes'],
+  info:'En Colombia, para ingresar a un programa de pregrado normalmente se pide haber presentado la <b>prueba Saber 11</b> (ICFES). Admisiones te confirma si hay un puntaje mínimo para tu programa.',
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['admisiones'] },
+
+/* ---------- Vida académica ---------- */
+{ id:'horario', cat:'academico', icon:'schedule', short:'Mi horario de clases', doing:'ver tu horario de clases',
+  q:'¿Dónde veo mi horario de clases?',
+  kw:['horario','horarios','mi horario','clases','salon','salones','donde es mi clase','a que hora','bloque'],
+  steps:['Ingresa a <b>SIPAES</b> con tu usuario.','Busca la opción de <b>horario</b> del periodo actual: ahí ves materias, días, horas y salón.','Si ves algo raro o te falta una materia, consulta con la dirección de tu programa.'],
+  tip:'Tómale captura a tu horario la primera semana; te salvará cuando no tengas internet.',
+  link:{ label:'Acceso a SIPAES', path:'Portal → acceso rápido SIPAES' }, related:['sipaes','materias'] },
+{ id:'calendario', cat:'academico', icon:'calendar_month', short:'Calendario académico', doing:'ver el calendario académico',
+  q:'¿Dónde veo el calendario académico?',
+  kw:['calendario academico','calendario','fechas','inicio de clases','parciales','examenes','vacaciones','cronograma','empiezan','periodo academico','cuando empiezan','fin de semestre'],
+  steps:['Ve a la página de inicio del portal.','Pulsa el acceso <b>Calendario académico</b>.','Revisa fechas de inicio de clases, parciales, inscripciones, pagos y cancelaciones.','Anota las fechas clave en tu celular.'],
+  tip:'Activa recordatorios para pagos e inscripciones: son las fechas que más se pasan.',
+  link:{ label:'Calendario académico', path:'Portal → Calendario académico' }, related:['materias','pagos'] },
+{ id:'credito', cat:'academico', icon:'counter_3', short:'Créditos académicos', doing:'entender los créditos académicos',
+  q:'¿Qué es un crédito académico?',
+  kw:['credito academico','creditos academicos','creditos','credito','carga academica','horas de estudio','cuantos creditos'],
+  info:'En Colombia un <b>crédito académico</b> equivale a <b>48 horas</b> de trabajo del estudiante en el periodo, sumando las clases con el docente y el trabajo independiente. Cada materia tiene un número de créditos y tu plan de estudios define cuántos debes cursar.',
+  tip:'Una materia de 3 créditos pide unas 144 horas en el semestre: organiza tu tiempo para el trabajo autónomo.',
+  link:{ label:'Programas', path:'Portal → Programas → plan de estudios' }, related:['materias','notas'] },
+{ id:'notas', cat:'academico', icon:'grading', short:'Notas y calificaciones', doing:'entender cómo te califican',
+  q:'¿Cómo me califican y dónde veo mis notas?',
+  kw:['calificacion','calificaciones','notas','nota','nota minima','aprobar','aprobado','pasar la materia','escala','cortes','corte','porcentajes','promedio','ver notas'],
+  info:'En Colombia las notas suelen ir de <b>0.0 a 5.0</b> y, por lo general, se aprueba con <b>3.0</b>. Los cortes, sus porcentajes y la nota mínima exacta los define el <b>reglamento estudiantil</b> de la FESC, y cada docente los presenta al iniciar la materia.',
+  steps:['Consulta tus notas en <b>SIPAES</b>, en la sección de calificaciones.','Si crees que hay un error, habla primero con el docente y luego con la dirección de tu programa.'],
+  link:{ label:'Acceso a SIPAES', path:'Portal → acceso rápido SIPAES' }, related:['perder','reglamento'] },
+{ id:'perder', cat:'academico', icon:'report', short:'Si pierdo una materia', doing:'saber qué pasa si pierdes una materia',
+  q:'¿Qué pasa si pierdo una materia?',
+  kw:['perder','perdi','pierdo','reprobar','reprobe','repetir','repito','habilitar','habilitacion','supletorio','recuperar materia','quede debiendo','me fue mal'],
+  info:'Si pierdes una materia, normalmente debes <b>volver a cursarla</b> en otro periodo. Las opciones como habilitaciones o exámenes supletorios, y sus condiciones, dependen del <b>reglamento estudiantil</b>.',
+  steps:['Revisa el reglamento estudiantil en la sección Normatividad.','Habla con la dirección de tu programa para planear cuándo repetirla.','Ten en cuenta que puede afectar tu promedio y el orden de tus materias.'],
+  tip:'Si ves que vas mal a mitad de semestre, pide asesoría al docente a tiempo: es más fácil corregir antes del final.',
+  link:{ label:'Normatividad', path:'Portal → Normatividad' }, related:['notas','reglamento','docente'] },
+{ id:'asistencia', cat:'academico', icon:'event_busy', short:'Faltas y excusas', doing:'manejar faltas y excusas',
+  q:'¿Cuántas faltas puedo tener y cómo justifico una?',
+  kw:['faltas','falta','fallas','falle','asistencia','inasistencia','excusa','excusas','incapacidad','medica','justificar','llegar tarde','no fui a clase','enfermo','enferma'],
+  info:'El porcentaje máximo de inasistencia y cómo se justifican las faltas lo define el <b>reglamento estudiantil</b>. Superar el límite puede hacer que pierdas la materia.',
+  steps:['Avísale al docente lo antes posible, por el correo institucional.','Guarda el soporte (por ejemplo, la incapacidad médica).','Preséntalo según indique el reglamento o la dirección de tu programa.'],
+  link:{ label:'Normatividad', path:'Portal → Normatividad' }, related:['reglamento','docente'] },
+{ id:'reglamento', cat:'academico', icon:'gavel', short:'Reglamento estudiantil', doing:'consultar el reglamento estudiantil',
+  q:'¿Dónde está el reglamento estudiantil?',
+  kw:['reglamento','reglamento estudiantil','normas','normatividad','reglas','derechos','deberes','estatuto','sanciones'],
+  steps:['Entra al portal de la FESC.','Abre el menú <b>Normatividad</b>.','Busca el <b>reglamento estudiantil</b> vigente: ahí están tus derechos, deberes, calificaciones, asistencia y trámites.'],
+  tip:'Léelo al menos una vez en tu primer semestre: te evita sorpresas.',
+  link:{ label:'Normatividad', path:'Portal → Normatividad' }, related:['notas','asistencia'] },
+{ id:'materias', cat:'academico', icon:'playlist_add_check', short:'Inscribir materias', doing:'inscribir tus materias del semestre',
+  q:'¿Cómo inscribo mis materias del semestre?',
+  kw:['inscribir materias','inscripcion de materias','matricula academica','asignaturas','asignatura','materias','materia','cargar materias','matricular materias','prematricula'],
+  steps:['Revisa en el calendario académico las fechas de inscripción.','Verifica que tu pago de matrícula esté al día.','Entra a <b>SIPAES</b> y busca la inscripción de asignaturas.','Elige tus materias según tu plan de estudios y confirma.','Revisa que todo aparezca en tu horario.'],
+  tip:'Los nuevos suelen tener las materias del primer semestre ya definidas; confírmalo con tu programa.',
+  link:{ label:'Acceso a SIPAES', path:'Portal → acceso rápido SIPAES' }, related:['electivas','calendario'] },
+{ id:'electivas', cat:'academico', icon:'checklist', short:'Electivas', doing:'inscribir una electiva',
+  q:'¿Cómo me inscribo en una electiva?',
+  kw:['electiva','electivas','inscribir electiva','materias electivas','cupos','optativa'],
+  steps:['Consulta en el calendario académico las fechas de inscripción.','Ingresa a <b>SIPAES</b>.','Elige la electiva en la inscripción de asignaturas y confirma.','Verifica que aparezca en tu horario.'],
+  tip:'Los cupos se llenan rápido: inscríbete apenas abra el periodo.',
+  link:{ label:'Acceso a SIPAES', path:'Portal → acceso rápido SIPAES' }, related:['materias','calendario'] },
+{ id:'docente', cat:'academico', icon:'co_present', short:'Contactar a un profesor', doing:'comunicarte con un profesor',
+  q:'¿Cómo contacto a un profesor?',
+  kw:['profesor','profesora','profe','profesores','escribo','escribir','escribirle','le escribo','docente','docentes','contactar profesor','tutor','tutoria','asesoria academica','asesoria'],
+  steps:['Escríbele desde tu <b>correo institucional</b>, con asunto claro (materia y grupo).','Usa la mensajería del <b>aula virtual</b> si el curso la tiene.','Pregúntale en clase por su horario de asesoría.','Si no obtienes respuesta, acude a la dirección de tu programa.'],
+  tip:'Saluda, di tu nombre completo, la materia y ve directo a tu pregunta. Los profes lo agradecen.',
+  link:{ label:'Aula virtual', path:'Portal → acceso rápido Aula virtual' }, related:['correo','director'] },
+{ id:'director', cat:'academico', icon:'supervisor_account', short:'Dirección de programa', doing:'saber a quién acudir en tu programa',
+  q:'¿Quién me ayuda con los temas de mi carrera?',
+  kw:['director de programa','direccion de programa','director','coordinador','coordinacion','decano','jefe de programa','mi programa'],
+  info:'La <b>dirección de tu programa</b> es tu punto de apoyo académico: te orienta sobre el plan de estudios, homologaciones, cambios, problemas con materias y representación estudiantil.',
+  steps:['Pregunta en tu sede dónde queda la oficina de tu programa.','También puedes llamar al PBX de la FESC y pedir que te comuniquen.'],
+  link:{ label:'Programas', path:'Portal → Programas' }, related:['docente','representantes'] },
+
+/* ---------- Trámites ---------- */
+{ id:'certificados', cat:'tramites', icon:'workspace_premium', short:'Certificados', doing:'pedir un certificado',
+  q:'¿Cómo pido un certificado de estudio o de notas?',
+  kw:['certificado','certificados','constancia','constancia de estudio','certificado de notas','certificado de estudio','paz y salvo','record academico'],
+  steps:['Revisa en SIPAES si puedes solicitarlo en línea.','Si no, solicítalo en <b>Admisiones y Registro</b> o por los canales oficiales.','Consulta si tiene costo (derechos pecuniarios) y págalo.','Espera el tiempo de entrega que te indiquen.'],
+  tip:'Pídelo con tiempo: si es para una beca o un trabajo, no lo dejes para el último día.',
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['valores','sipaes'] },
+{ id:'carne', cat:'tramites', icon:'badge', short:'Carné estudiantil', doing:'obtener tu carné estudiantil',
+  q:'¿Cómo obtengo mi carné estudiantil?',
+  kw:['carne','carnet','carnes','carnet estudiantil','identificacion estudiantil','credencial','tarjeta estudiantil'],
+  info:'El carné te identifica como estudiante y suele pedirse para entrar a la sede, la biblioteca y algunos servicios.',
+  steps:['Pregunta en tu programa o en Admisiones y Registro cómo y cuándo se entrega.','Ten lista una foto reciente y tu documento de identidad.','Si lo pierdes, repórtalo por los canales oficiales.'],
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['biblioteca','nuevo'] },
+{ id:'cancelar', cat:'tramites', icon:'event_repeat', short:'Cancelar o aplazar', doing:'cancelar una materia o aplazar el semestre',
+  q:'¿Cómo cancelo una materia o aplazo el semestre?',
+  kw:['cancelar','cancelacion','cancelo','retirar','retiro','retirarme','aplazar','aplazamiento','congelar','suspender','dejar el semestre','no puedo seguir'],
+  steps:['Revisa en el calendario académico la fecha límite para cancelar.','Habla con la dirección de tu programa sobre tu caso.','Haz la solicitud formal donde te indiquen (programa o Admisiones y Registro).','Consulta en el reglamento cómo queda tu pago y tu historial.'],
+  tip:'No dejes de ir a clases sin cancelar formalmente: la materia puede quedar como perdida.',
+  link:{ label:'Normatividad', path:'Portal → Normatividad' }, related:['reintegro','reglamento'] },
+{ id:'reintegro', cat:'tramites', icon:'u_turn_left', short:'Volver a estudiar', doing:'volver a estudiar después de un retiro',
+  q:'Me retiré, ¿cómo vuelvo a estudiar?',
+  kw:['reintegro','reingreso','volver a estudiar','regresar','retomar','retome','vuelvo','reintegrarme'],
+  steps:['Contacta a Admisiones o a la dirección de tu programa.','Pregunta por el proceso de <b>reintegro</b> y las fechas.','Verifica si tu plan de estudios cambió y qué materias te reconocen.'],
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['cancelar','homologacion'] },
+{ id:'homologacion', cat:'tramites', icon:'swap_horiz', short:'Homologar materias', doing:'homologar materias',
+  q:'¿Puedo homologar materias de otra institución?',
+  kw:['homologar','homologacion','homologo','transferencia','traslado','vengo de otra universidad','sena','convalidar','reconocimiento de materias','otra institucion'],
+  steps:['Pide en tu institución anterior el <b>certificado de notas</b> y los <b>contenidos programáticos</b>.','Preséntalos en Admisiones o en la dirección del programa al que entras.','Espera el estudio de homologación, que dice qué materias te reconocen.'],
+  tip:'Haz este trámite antes de inscribir materias, para no cursar lo que ya viste.',
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['admisiones','director'] },
+{ id:'cambio', cat:'tramites', icon:'sync_alt', short:'Cambio de programa', doing:'cambiarte de programa o de jornada',
+  q:'¿Puedo cambiarme de programa o de jornada?',
+  kw:['cambio de programa','cambiar de carrera','cambio de carrera','cambiarme','cambio de jornada','cambiar jornada'],
+  steps:['Habla con la dirección de tu programa actual y la del programa que te interesa.','Pregunta qué materias te reconocerían.','Haz la solicitud en las fechas que indique el calendario académico.'],
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['homologacion','director'] },
+{ id:'pqrs', cat:'tramites', icon:'forum', short:'PQRS', doing:'radicar una PQRS',
+  q:'¿Cómo presento una petición, queja o reclamo (PQRS)?',
+  kw:['pqrs','peticion','queja','reclamo','sugerencia','felicitacion','buzon','denuncia','inconformidad','radicar','quejarme'],
+  steps:['En el portal busca el <b>Buzón PQRS</b>.','Elige el tipo: petición, queja, reclamo o sugerencia.','Describe tu caso con claridad y adjunta soportes.','Guarda el número de radicado para hacer seguimiento.'],
+  link:{ label:'Buzón PQRS', path:'Portal → Buzón PQRS' }, related:['contacto'] },
+
+/* ---------- Pagos ---------- */
+{ id:'pagos', cat:'pagos', icon:'payments', short:'Pagar la matrícula', doing:'pagar tu matrícula en línea',
+  q:'¿Cómo pago mi matrícula en línea?',
+  kw:['pago en linea','pagos','pagar','pago','pse','matricula','recibo','pagar semestre','liquidacion','tarjeta','consignacion','comprobante'],
+  steps:['Consigue tu <b>recibo de matrícula</b>; por lo general está en SIPAES.','En la página de inicio del portal entra a <b>Pagos en línea</b>.','Elige el medio de pago (por ejemplo, PSE) y sigue las instrucciones de tu banco.','Guarda el <b>comprobante</b> hasta que el pago aparezca registrado.'],
+  tip:'Paga solo desde el portal oficial y revisa la fecha límite en el calendario.',
+  link:{ label:'Pagos en línea', path:'Portal → Pagos en línea' }, related:['valores','pagotarde','financiacion'] },
+{ id:'valores', cat:'pagos', icon:'request_quote', short:'Valores de matrícula', doing:'consultar los valores de matrícula',
+  q:'¿Dónde consulto los valores de matrícula y otros derechos pecuniarios?',
+  kw:['valores matricula','valor','valores','derechos pecuniarios','pecuniarios','costos','costo','tarifario','tarifas','precios','precio','cuesta','vale','matricula','cuanto vale'],
+  steps:['Entra al portal de la FESC.','Revisa <b>Normatividad</b> o <b>Admisiones</b>, donde se publican los valores vigentes.','Abre el documento del periodo que te interesa.'],
+  tip:'Los valores cambian cada año: confírmalos siempre en el documento oficial vigente.',
+  link:{ label:'Normatividad', path:'Portal → Normatividad / Admisiones' }, related:['pagos','financiacion'] },
+{ id:'pagotarde', cat:'pagos', icon:'alarm', short:'Si pago tarde', doing:'saber qué pasa si pagas después de la fecha',
+  q:'¿Qué pasa si no pago a tiempo?',
+  kw:['pago tarde','atrasado','atrasada','mora','recargo','extemporaneo','extemporanea','extraordinaria','no alcance a pagar','plazo','se me paso la fecha','vencido'],
+  info:'Pagar después de la fecha ordinaria puede generar un <b>recargo</b> (matrícula extraordinaria) o impedir que inscribas materias a tiempo. Las condiciones exactas las define la institución.',
+  steps:['Revisa las fechas de pago ordinario y extraordinario en el calendario académico.','Si tienes dificultades, comunícate cuanto antes con la FESC para conocer tus opciones.'],
+  link:{ label:'Calendario académico', path:'Portal → Calendario académico' }, related:['pagos','financiacion'] },
+{ id:'financiacion', cat:'pagos', icon:'savings', short:'Becas y financiación', doing:'financiar tus estudios',
+  q:'¿Qué opciones de becas o financiación hay?',
+  kw:['financiacion','financiar','icetex','credito educativo','beca','becas','descuento','descuentos','subsidio','cuotas','ayuda economica','prestamo','apoyo economico','no tengo plata','caja de compensacion'],
+  steps:['Pregunta en <b>Admisiones</b> por las opciones de financiación y descuentos vigentes.','En Colombia es común financiar con el <b>ICETEX</b> o con créditos educativos: confirma cuáles aplican en la FESC.','Si estás afiliado a una caja de compensación, pregunta si tienes algún beneficio.','Pide por escrito las condiciones antes de firmar un crédito.'],
+  tip:'Esto es orientación general: los descuentos y convenios exactos los confirma la FESC.',
+  link:{ label:'Admisiones', path:'Portal → Admisiones' }, related:['valores','pagos'] },
+
+/* ---------- Plataformas ---------- */
+{ id:'sipaes', cat:'plataformas', icon:'badge', short:'Entrar a SIPAES', doing:'ingresar a SIPAES',
+  q:'¿Qué es SIPAES y cómo ingreso por primera vez?',
+  kw:['sipaes','que es sipaes','primer ingreso','entrar','ingresar','acceder','entro','usuario','plataforma academica','sistema academico','login'],
+  info:'<b>SIPAES</b> (Sistema Integrado de Procesos Académicos de Educación Superior) es la plataforma académica: ahí ves tu horario, tus notas, tus recibos e inscribes materias.',
+  steps:['En la página de inicio del portal pulsa el acceso <b>SIPAES</b>.','Escribe el usuario y la contraseña que te entregó la FESC.','Si es tu primer ingreso, cambia la contraseña por una segura.'],
+  tip:'Antes de escribir tu contraseña, revisa que la dirección empiece por https:// 🔒',
+  link:{ label:'Acceso a SIPAES', path:'Portal → acceso rápido SIPAES' }, related:['clave','horario','notas'] },
+{ id:'clave', cat:'plataformas', icon:'lock_reset', short:'Olvidé mi contraseña', doing:'recuperar tu contraseña de SIPAES',
+  q:'¿Qué hago si olvidé mi contraseña de SIPAES?',
+  kw:['olvide contrasena','olvide','olvido','recuperar clave','clave','contrasena','bloqueo','bloqueado','bloqueada','restablecer','cambiar contrasena','no puedo entrar'],
+  steps:['Abre la página de ingreso de SIPAES.','Usa la opción para recuperar la contraseña, si aparece.','Si no la tienes o tu usuario quedó bloqueado, comunícate con la FESC por los canales oficiales.'],
+  tip:'Nunca compartas tu contraseña, ¡ni siquiera conmigo! 🐶',
+  link:{ label:'Acceso a SIPAES', path:'Portal → acceso rápido SIPAES' }, related:['sipaes','contacto'] },
+{ id:'aula', cat:'plataformas', icon:'hub', short:'Aula virtual', doing:'entrar al aula virtual',
+  q:'¿Cómo entro al aula virtual?',
+  kw:['aula virtual','aula','campus virtual','moodle','cursos virtuales','tareas','actividades','subir tarea','entregar trabajo'],
+  steps:['En la página de inicio pulsa el acceso <b>Aula virtual</b>.','Inicia sesión con tu usuario institucional.','Entra a tus cursos para ver material, tareas y evaluaciones.'],
+  tip:'Si un curso no te aparece, avísale al docente o a la dirección de tu programa.',
+  link:{ label:'Aula virtual', path:'Portal → acceso rápido Aula virtual' }, related:['sipaes','docente'] },
+{ id:'biblioteca', cat:'plataformas', icon:'menu_book', short:'Biblioteca', doing:'usar la biblioteca',
+  q:'¿Cómo uso la biblioteca de la FESC?',
+  kw:['biblioteca','libros','libro','recursos digitales','soy fesc','bases de datos','catalogo','revistas','articulos','leer','prestamo de libros'],
+  steps:['Entra al portal y abre <b>Soy FESC → Biblioteca</b>.','Inicia sesión con tu usuario institucional si te lo pide.','Busca en el catálogo y en las bases de datos digitales.'],
+  tip:'Para trabajos, las bases de datos te dan fuentes más confiables que una búsqueda en internet.',
+  link:{ label:'Biblioteca', path:'Portal → Soy FESC → Biblioteca' }, related:['aula','carne'] },
+{ id:'wifi', cat:'plataformas', icon:'wifi', short:'WiFi en la sede', doing:'conectarte al WiFi de la sede',
+  q:'¿Hay WiFi para estudiantes?',
+  kw:['wifi','wi fi','internet','red inalambrica','conectarme','conexion','senal'],
+  info:'Las sedes suelen tener red inalámbrica para estudiantes. El nombre de la red y cómo se accede lo informa la FESC.',
+  steps:['Pregunta en tu programa o en la biblioteca por la red para estudiantes.','Si no te conecta, repórtalo por los canales oficiales.'],
+  link:{ label:'Portal FESC', path:'Portal → Soy FESC' }, related:['biblioteca'] },
+
+/* ---------- Vida universitaria ---------- */
+{ id:'bienestar', cat:'campus', icon:'favorite', short:'Bienestar universitario', doing:'conocer Bienestar Universitario',
+  q:'¿Qué es Bienestar Universitario?',
+  kw:['bienestar','bienestar universitario','deporte','deportes','cultura','salud','psicologo','psicologa','psicologia','apoyo emocional','gimnasio','actividades','danza','musica','futbol','grupos culturales'],
+  info:'En Colombia toda institución de educación superior debe tener <b>Bienestar Universitario</b> (Ley 30 de 1992). Suele ofrecer actividades deportivas y culturales, salud, apoyo psicológico y acompañamiento para que no abandones tus estudios.',
+  steps:['Pregunta en tu sede qué actividades y servicios de bienestar hay este periodo.','Si estás pasando por un momento difícil, busca el apoyo psicológico: es para eso.'],
+  tip:'Unirte a un grupo deportivo o cultural es la mejor forma de hacer amigos el primer semestre 🐾',
+  link:{ label:'Portal FESC', path:'Portal → Soy FESC' }, related:['semilleros','representantes'] },
+{ id:'semilleros', cat:'campus', icon:'science', short:'Semilleros', doing:'unirte a un semillero de investigación',
+  q:'¿Qué son los semilleros de investigación?',
+  kw:['semillero','semilleros','investigacion','investigar','proyecto de investigacion','grupo de investigacion'],
+  info:'Un <b>semillero de investigación</b> es un grupo de estudiantes que, con un docente, desarrolla proyectos reales desde los primeros semestres. ¡Este asistente, ChatBase FESC, nació en un semillero de Ingeniería de Software!',
+  steps:['Pregunta en tu programa qué semilleros están activos.','Habla con el docente líder y pregunta cómo unirte.'],
+  link:{ label:'Extensión y Proyección', path:'Portal → Extensión y Proyección' }, related:['bienestar','practicas'] },
+{ id:'representantes', cat:'campus', icon:'campaign', short:'Voceros estudiantiles', doing:'conocer la representación estudiantil',
+  q:'¿Qué son los voceros o representantes estudiantiles?',
+  kw:['vocero','voceros','representante','representantes','representacion estudiantil','consejo','liderazgo','postularme','postulacion'],
+  info:'Los <b>voceros estudiantiles</b> representan a los estudiantes de cada programa ante la institución y llevan sus inquietudes. Si quieres postularte, acércate a la dirección de tu programa y pregunta por los requisitos.',
+  link:{ label:'Programas', path:'Portal → Programas' }, related:['director','bienestar'] },
+{ id:'practicas', cat:'campus', icon:'work', short:'Prácticas', doing:'entender las prácticas',
+  q:'¿Cómo funcionan las prácticas o pasantías?',
+  kw:['practica','practicas','pasantia','pasantias','practica empresarial','empresa','contrato de aprendizaje','experiencia laboral'],
+  info:'Muchos programas incluyen <b>prácticas</b> en empresas en semestres avanzados. Los requisitos, el momento y las modalidades dependen de tu plan de estudios.',
+  steps:['Revisa en tu plan de estudios en qué semestre van las prácticas.','Pregunta en la dirección de tu programa por el proceso y las empresas aliadas.'],
+  link:{ label:'Extensión y Proyección', path:'Portal → Extensión y Proyección' }, related:['grado','semilleros'] },
+{ id:'grado', cat:'campus', icon:'school', short:'Graduarme', doing:'prepararte para graduarte',
+  q:'¿Qué necesito para graduarme?',
+  kw:['grado','graduarme','graduacion','titulo','opcion de grado','opciones de grado','trabajo de grado','tesis','ceremonia','diploma','requisitos de grado'],
+  info:'Para graduarte normalmente debes aprobar todo tu plan de estudios, cumplir una <b>opción de grado</b> y los demás requisitos del reglamento (por ejemplo, estar a paz y salvo).',
+  steps:['Revisa en el reglamento las opciones y requisitos de grado.','Consulta en tu programa las fechas de solicitud de grado.','Verifica que estés a paz y salvo antes de solicitarlo.'],
+  link:{ label:'Normatividad', path:'Portal → Normatividad' }, related:['practicas','certificados'] },
+{ id:'egresados', cat:'campus', icon:'diversity_1', short:'Egresados', doing:'conocer los servicios para egresados',
+  q:'Ya me gradué, ¿qué servicios hay para egresados?',
+  kw:['egresado','egresados','graduado','graduados','exalumno','ya me gradue'],
+  info:'Las instituciones suelen mantener un programa de <b>egresados</b> con ofertas de empleo, actualización y continuidad de estudios (por ejemplo, el siguiente ciclo propedéutico).',
+  steps:['Consulta en el portal la sección de egresados o Extensión y Proyección.','Mantén tus datos de contacto actualizados con la FESC.'],
+  link:{ label:'Extensión y Proyección', path:'Portal → Extensión y Proyección' }, related:['ciclos'] },
+{ id:'sedes', cat:'campus', icon:'location_on', short:'Sedes', doing:'ubicar las sedes de la FESC',
+  q:'¿Dónde están las sedes de la FESC?',
+  kw:['sede','sedes','ubicacion','ubicados','ubicada','direccion','queda','cucuta','ocana','campus','llegar','mapa','como llego'],
+  info:'La FESC tiene sede en <b>Cúcuta</b> y en la <b>Provincia de Ocaña</b> (Norte de Santander).',
+  steps:['En el portal, la sección <b>Sede Ocaña</b> tiene la información de esa sede.','Para la dirección exacta y horarios de atención, consulta la sección de contacto o llama al PBX.'],
+  tip:'Si vas por primera vez, llama antes para confirmar el horario de atención.',
+  link:{ label:'Sitio web oficial', path:'Portal → Sede Ocaña / Contacto' }, related:['atencion','contacto'] },
+
+/* ---------- Contacto ---------- */
+{ id:'atencion', cat:'contacto', icon:'schedule', short:'Horario de atención', doing:'saber el horario de atención',
+  q:'¿Cuál es el horario de atención?',
+  kw:['horario de atencion','atienden','abren','cierran','oficina','oficinas','ventanilla','a que hora atienden'],
+  info:'El horario de atención puede variar por sede y por oficina. Para confirmarlo, llama al <b>PBX +57 607 5880091</b> (ext. 101, 102 y 103) o escribe a los celulares institucionales.',
+  link:{ label:'Sitio web oficial', path:'Portal → Contacto' }, related:['contacto','sedes'] },
+{ id:'contacto', cat:'contacto', type:'channels', icon:'support_agent', short:'Hablar con una persona',
+  q:'Quiero hablar con una persona de la FESC',
+  kw:['contacto','contactar','telefono','llamar','pbx','whatsapp','asesor','asesora','humano','persona','hablar con alguien','celular','comunicarme','numero','numeros','soporte'] }
+];
+const BY_ID = Object.fromEntries(KB.map(e => [e.id, e]));
+
+/* =====================================================================
+   MOTOR DE BÚSQUEDA (sección 6.2 del informe): normalización, palabras
+   vacías, raíces, sinónimos y trigramas → puntaje S con umbral 0.65.
+   ===================================================================== */
+const STOP = new Set(('a al algo algun alguna ante aqui asi ayudame bien buen buena buenas buenos cada como con conocer consulto cual cuales cuando cuanto cuanta cuantos cuantas de debo decir del dia dias dime donde el ella en entre era es esa ese eso esta estan este esto estoy explica explicame favor forma funciona gracias hacer hago hay hey hola info informacion la las le les lo los manera me mi mis mucho muy necesito no nos o opcion opciones otro otros para pasos pero por porfa porfavor presento proceso puedo puede que quiero quisiera realizar saber se si sin sobre son su sus tal tardes te tengo tiene tienen tramite tu tus un una unos unas universidad usted vez ver veo y ya yo noches ringo feski ofrecen existe existen encuentro encontrar busco buscar mirar revisar poner colocar enviar mandar hacerlo podria podrias tener deseo desearia u ahi alla eso pasa pasaria sirve saco sacar obtengo obtener consigo conseguir queda quedan ser hay estas estoy andas vas lo la').split(' '));
+const SYN = { password:'contrasena', pass:'contrasena', carrera:'programa', carreras:'programas', libreria:'biblioteca', plata:'pago', dinero:'pago', costo:'valor', profes:'profesor', carnet:'carne', email:'correo', mail:'correo' };
+const SUF = ['amientos','imientos','aciones','iciones','amiento','imiento','ciones','acion','icion','mente','cion','ando','iendo','ados','idos','adas','idas','ado','ido','ada','ida','ar','er','ir','es','os','as','s','o','a','e'];
+const WEAK_WORDS = ['ingreso','ingresar','entrar','acceso','usuario','linea','semestre','plataforma','consultar','consulta','virtual','clases','fecha','fechas','primera','primer','nuevo','nueva','academico','academica','fesc','institucional','programa','estudiante','estudiantes'];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const stem = w => { for (const s of SUF) if (w.endsWith(s) && w.length - s.length >= 3) return w.slice(0, -s.length); return w; };
+const WEAK = new Set(WEAK_WORDS.map(stem));
+const tok = text => norm(text).split(' ').filter(w => w && !STOP.has(w)).map(w => SYN[w] || w).map(w => ({ w, s: stem(w) }));
+const trigrams = w => { const p = '  ' + w + ' '; const set = new Set(); for (let i = 0; i < p.length - 2; i++) set.add(p.slice(i, i + 3)); return set; };
+const similarity = (a, b) => { const A = trigrams(a), B = trigrams(b); let inter = 0; A.forEach(t => { if (B.has(t)) inter++; }); return inter / (A.size + B.size - inter); };
+const stemMatch = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5));
+KB.forEach(e => { const seen = new Map(); [...e.kw, e.q].forEach(p => tok(p).forEach(t => { if (t.w !== 'fesc' || e.id === 'fesc') seen.set(t.w, t); })); e.idx = [...seen.values()]; });
+function rank(text){
+  const qt = tok(text); if (!qt.length) return [];
+  const out = [];
+  for (const e of KB) {
+    let wsum = 0, cov = 0, tri = 0;
+    for (const t of qt) {
+      const w = WEAK.has(t.s) ? 0.4 : 1; wsum += w;
+      let sim = 0;
+      if (e.idx.some(k => stemMatch(t.s, k.s))) sim = 1;
+      else if (t.w.length >= 4) for (const k of e.idx) if (k.w.length >= 3) sim = Math.max(sim, similarity(t.w, k.w));
+      cov += w * (sim >= 0.5 ? 1 : 0); tri += w * sim;
+    }
+    out.push({ entry: e, S: 0.7 * (cov / wsum) + 0.3 * (tri / wsum), cov });
+  }
+  return out.sort((a, b) => (b.S - a.S) > 1e-9 ? 1 : (a.S - b.S) > 1e-9 ? -1 : b.cov - a.cov);
+}
+function search(text){ const l = rank(text); return l.length ? { ...l[0], tokens: tok(text) } : { entry: null, S: 0, tokens: [] }; }
+const THRESHOLD = 0.65;
+const registro = []; // registro anónimo de consultas (solo en memoria)
+
+/* =====================================================================
+   NAVEGACIÓN
+   ===================================================================== */
+const scroller = $('#scroll'), thread = $('#thread'), input = $('#input'), sendBtn = $('#send');
+function go(id){
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.go === id));
+  if (id === 'chat') { if (!thread.children.length) welcome(); setTimeout(() => input.focus({ preventScroll: true }), 60); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* =====================================================================
+   INICIO: primeros pasos, temas y preguntas populares
+   ===================================================================== */
+const STEPS = [
+  ['Activar SIPAES', 'sipaes'], ['Revisar mi correo institucional', 'correo'], ['Anotar las fechas del calendario', 'calendario'],
+  ['Entrar al aula virtual', 'aula'], ['Ir a la inducción de mi programa', 'induccion']
+];
+let done = store.get('fesc-steps', []);
+function renderChecklist(){
+  $('#checklist').innerHTML = STEPS.map(([t, id], i) => `<div class="check"><input type="checkbox" id="st${i}" ${done.includes(i) ? 'checked' : ''}><label for="st${i}">${t}</label><button data-ask="${id}">¿Cómo?</button></div>`).join('');
+  $('#progressTxt').textContent = `${done.length} de ${STEPS.length} listos`;
+  $('#progressBar').style.width = (done.length / STEPS.length * 100) + '%';
+  $('#badge').classList.toggle('on', done.length === STEPS.length);
+}
+$('#checklist').addEventListener('change', e => {
+  const i = +e.target.id.slice(2);
+  done = e.target.checked ? [...new Set([...done, i])] : done.filter(x => x !== i);
+  store.set('fesc-steps', done); renderChecklist();
+  if (e.target.checked) {
+    const row = $('#st' + i).closest('.check'); row.classList.add('pop'); buzz(15);
+    const r = $('#st' + i).getBoundingClientRect(); burst(r.left + 11, r.top + 11, ['🐾','⭐','✨'], 10);
+    if (done.length === STEPS.length) { mood('happy', 2200); burst(innerWidth / 2, innerHeight / 2, ['👑','🐾','🎉','⭐','🦴'], 34); buzz([30, 60, 30]); toast('¡Completaste tus primeros pasos! Ya eres parte de la manada FESC 👑', 4200); }
+    else { mood('happy', 1200); toast(vary('step', [`¡Paso listo! Vas ${done.length} de ${STEPS.length} 🐾`, `¡Guau, bien hecho! ${STEPS.length - done.length} más y lo logras 🐶`, `¡Eso! Cada paso cuenta 👑 (${done.length}/${STEPS.length})`])); }
+  }
+});
+const askBtn = id => { const e = BY_ID[id]; if (e) { go('chat'); ask(e.q); } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) askBtn(b.dataset.ask); });
+$('#cats').innerHTML = Object.entries(CATS).filter(([k]) => k !== 'contacto').map(([k, c]) => {
+  const n = KB.filter(e => e.cat === k).length;
+  return `<button class="cat" data-cat="${k}"><span class="ic ${c.tone}"><span class="ms">${c.icon}</span></span><b>${c.name}</b><small>${n} temas</small></button>`;
+}).join('');
+$('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { guideFilter = b.dataset.cat; renderGuide(); go('guide'); } });
+const POPULAR = ['nuevo', 'sipaes', 'notas', 'pagos', 'asistencia'];
+const qrow = e => `<button class="qrow" data-ask="${e.id}"><span class="ic ${CATS[e.cat].tone}"><span class="ms">${e.icon}</span></span><span class="t">${esc(e.q)}</span><span class="ms chev">chevron_right</span></button>`;
+$('#popular').innerHTML = POPULAR.map(id => qrow(BY_ID[id])).join('');
+
+/* =====================================================================
+   GUÍA: todos los temas, con buscador y filtros
+   ===================================================================== */
+let guideFilter = 'all';
+$('#guideFilters').innerHTML = `<button class="fchip on" data-f="all">Todos</button>` + Object.entries(CATS).map(([k, c]) => `<button class="fchip" data-f="${k}">${c.name}</button>`).join('');
+$('#guideFilters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { guideFilter = b.dataset.f; renderGuide(); } });
+$('#guideSearch').addEventListener('input', () => { guideFilter = 'all'; renderGuide(); });
+function renderGuide(){
+  $$('#guideFilters .fchip').forEach(b => b.classList.toggle('on', b.dataset.f === guideFilter));
+  const q = norm($('#guideSearch').value);
+  let items = KB.filter(e => guideFilter === 'all' || e.cat === guideFilter);
+  if (q) { const scores = new Map(rank(q).map(r => [r.entry, r.S])); items = items.filter(e => norm(e.q + ' ' + e.short).includes(q) || (scores.get(e) || 0) >= 0.5); }
+  $('#guideCount').textContent = `${KB.length} temas para estudiantes nuevos`;
+  const groups = Object.keys(CATS).map(k => [k, items.filter(e => e.cat === k)]).filter(([, l]) => l.length);
+  $('#guideList').innerHTML = groups.length ? groups.map(([k, l]) => `<div class="gsec"><h4>${CATS[k].name}</h4><div class="card qlist">${l.map(qrow).join('')}</div></div>`).join('')
+    : `<div class="empty">No encontré ese tema 🐶<br>Pregúntaselo directamente a Ringo en el chat.</div>`;
+}
+renderGuide();
+
+/* =====================================================================
+   CONTACTO
+   ===================================================================== */
+const CHANNELS_HTML = `<div class="channels">
+  <div class="hd"><span class="ms fill">verified_user</span><div><small>ATENCIÓN OFICIAL</small><b>Continúa con la FESC</b></div></div>
+  <a class="row" href="${PORTAL}" target="_blank" rel="noopener"><span class="ic t-gold"><span class="ms">how_to_reg</span></span><div><b>Portal de Admisiones</b><small>Inscripciones, requisitos y matrículas</small></div><span class="ms go">open_in_new</span></a>
+  <div class="row"><span class="ic t-red"><span class="ms">call</span></span><div><b>Línea de atención (PBX)</b><small>+57 607 5880091 · ext. 101, 102 y 103</small></div></div>
+  <div class="row"><span class="ic t-green"><span class="ms">smartphone</span></span><div><b>Celulares institucionales</b><small>312 354 1578 / 313 386 0356</small></div></div>
+  <a class="row" href="${PORTAL}" target="_blank" rel="noopener"><span class="ic t-blue"><span class="ms">language</span></span><div><b>Sitio web oficial</b><small>www.fesc.edu.co · Cúcuta y Ocaña</small></div><span class="ms go">open_in_new</span></a>
+</div>`;
+$('#contactBody').innerHTML = CHANNELS_HTML.replace('<div class="channels">', '<div class="channels" style="margin-top:0">') + `
+  <div class="card info-card" style="margin-top:12px"><h4><span class="ms" style="color:var(--red)">content_copy</span>Copiar un número<button class="copy" data-copy="+57 607 5880091">PBX</button><button class="copy" data-copy="312 354 1578">Celular</button></h4><p id="copyMsg">Toca para copiar y llamar desde tu teléfono.</p></div>
+  <div class="card info-card"><h4><span class="ms" style="color:var(--red)">location_on</span>Sedes</h4><p>Cúcuta y Provincia de Ocaña, Norte de Santander. La dirección exacta y los horarios de cada sede están en el portal.</p></div>
+  <div class="card info-card"><h4><span class="ms" style="color:var(--red)">forum</span>Buzón PQRS</h4><p>Para peticiones, quejas, reclamos o sugerencias usa el buzón PQRS del portal y guarda tu número de radicado.</p></div>
+  <button class="btn btn-red" style="width:100%" data-go="chat"><span class="ms fill">chat</span>Pregúntale primero a Ringo</button>`;
+$('#contactBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); $('#copyMsg').textContent = `Copiado: ${b.dataset.copy}`; }
+  catch { $('#copyMsg').textContent = `Número: ${b.dataset.copy} (cópialo manualmente)`; }
+});
+
+/* =====================================================================
+   CHAT
+   ===================================================================== */
+let busy = false, anchor = null, scrollTimer = 0, scrollFallback = 0;
+const now = () => new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+function scrollTarget(){
+  const max = scroller.scrollHeight - scroller.clientHeight;
+  if (!anchor || !anchor.isConnected) return max;
+  const top = scroller.scrollTop + anchor.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 10;
+  return Math.max(0, Math.min(max, top));
+}
+function scrollDown(){
+  clearTimeout(scrollTimer); clearTimeout(scrollFallback);
+  scrollTimer = setTimeout(() => {
+    const top = scrollTarget(); anchor = null;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
+    scroller.scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
+    scrollFallback = setTimeout(() => { if (Math.abs(scroller.scrollTop - top) > 4) scroller.scrollTo({ top, behavior: 'instant' }); }, 700);
+  }, 20);
+}
+function add(html, auto = true){ const t = document.createElement('template'); t.innerHTML = html.trim(); const n = t.content.firstElementChild; thread.appendChild(n); if (auto) scrollDown(); return n; }
+const AV = `<img src="${RINGO_URI}" alt="">`;
+function botMsg(inner){ return add(`<div class="msg bot"><div class="meta">${AV}<b>Ringo</b><span>${now()}</span></div><div class="bubble">${inner}</div></div>`); }
+function userMsg(text){ return add(`<div class="msg user"><div class="bubble">${esc(text)}</div></div>`); }
+function typing(){ return add(`<div class="msg bot"><div class="meta">${AV}<b>Ringo</b></div><div class="bubble"><div class="typing"><span class="rg-av live" data-mood="think" data-lock>${RINGO_SVG}</span><i></i><i></i><i></i>Ringo está olfateando…</div></div></div>`); }
+function disableOldChips(){ $$('.chips', thread).forEach(c => c.classList.add('used')); }
+function chips(list){
+  if (!list.length) return;
+  const w = document.createElement('div'); w.className = 'chips';
+  list.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.innerHTML = `<span class="ms">${c.icon}</span>`; b.append(c.label); b.addEventListener('click', () => { if (!busy) c.act(); }); w.appendChild(b); });
+  thread.appendChild(w); scrollDown();
+}
+const topicChips = ids => chips(ids.map(id => BY_ID[id]).filter(Boolean).map(x => ({ label: x.short, icon: x.icon, act: () => ask(x.q) })));
+function setSugg(ids){ $('#sugg').innerHTML = ids.map(id => BY_ID[id]).filter(Boolean).map(x => `<button class="chip" data-ask="${x.id}"><span class="ms">${x.icon}</span>${esc(x.short)}</button>`).join(''); }
+
+function welcome(){
+  add(`<div class="sys"><span>Hoy, ${now()} · Conversación nueva</span></div>`, false);
+  botMsg(`<p>¡Guau, hola! 🐶 Soy <b>Ringo</b>, el verdadero dueño de la FESC 👑.</p><p>Si recién llegas, tranqui: pregúntame lo que sea, como "¿por dónde empiezo?", "¿qué es SIPAES?" o "¿cuántas faltas puedo tener?". También podemos charlar un rato 🐾</p>`);
+  setSugg(['nuevo', 'sipaes', 'notas', 'pagos', 'docente', 'bienestar']);
+  scroller.scrollTop = 0;
+}
+function newConversation(){
+  if (aiCtl) aiCtl.abort();
+  thread.innerHTML = ''; busy = false; anchor = null; convo = []; lastTopic = null; welcome(); input.focus({ preventScroll: true });
+}
+$('#newChat').addEventListener('click', newConversation);
+
+/* ---------- respuesta a un tema de la base ---------- */
+function answer(e, prefix = '', introOverride = ''){
+  lastTopic = e;
+  const has = !!e.steps;
+  const intro = introOverride || (prefix ? prefix + (has ? `Para ${e.doing}, sigue estos pasos:` : `Te cuento 🐾`) :
+    has ? vary('intro', [`¡Claro${nm()}! Para ${e.doing}, sigue estos pasos:`, `¡Guau, buena pregunta! Así puedes ${e.doing} 🐾`, `Te explico cómo ${e.doing} 🐶`, `Es más fácil de lo que parece. Para ${e.doing}:`])
+        : vary('introInfo', [`¡Buena pregunta${nm()}! Te cuento 🐾`, `¡Guau, esto le pasa a muchos nuevos! Mira:`, `Te lo explico fácil 🐶`]));
+  const c = CATS[e.cat];
+  const node = botMsg(`<div class="answer">
+    <p class="intro">${intro}</p>
+    <h3><span class="ic ${c.tone}"><span class="ms">${e.icon}</span></span>${esc(e.q.replace(/^¿|\?$/g, ''))}</h3>
+    ${e.info ? `<p class="info">${e.info}</p>` : ''}
+    ${has ? `<ol class="steps">${e.steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol>` : ''}
+    ${e.tip ? `<details class="tip"><summary><span class="ms fill">pets</span>Tip de Ringo<span class="ms chev">expand_more</span></summary><p>${e.tip}</p></details>` : ''}
+    ${officialHTML(e)}
+    ${RATING_HTML}
+    <button type="button" class="again"><span class="ms">format_list_numbered</span>Ver de nuevo</button>
+  </div>`);
+  bindRating(node);
+  setSugg((e.related || []).concat(['contacto']).slice(0, 4));
+}
+const officialHTML = e => `<div class="official"><div><div class="lbl">ENLACE OFICIAL FESC</div><b>${esc(e.link.label)}</b><small>🔒 ${esc(e.link.path)}</small></div><a href="${PORTAL}" target="_blank" rel="noopener" aria-label="Abrir ${esc(e.link.label)} en el portal oficial"><span class="ms">open_in_new</span></a></div>`;
+const RATING_HTML = `<div class="rating" role="group" aria-label="Valorar respuesta"><span>¿Te sirvió?</span><button type="button" data-rate="si"><span class="ms">thumb_up</span>Sí</button><button type="button" data-rate="no"><span class="ms">thumb_down</span>No</button></div>`;
+function bindRating(node){
+  node.querySelector('.rating').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-rate]'); if (!b) return;
+    const box = b.parentElement; $$('button', box).forEach(x => x.disabled = true); b.classList.add('sel');
+    const last = registro[registro.length - 1]; if (last) last.valoracion = b.dataset.rate;
+    const ack = document.createElement('span'); ack.className = 'ack';
+    ack.textContent = b.dataset.rate === 'si' ? '¡Guau, qué bien! Registré tu valoración de forma anónima 🐾' : 'Gracias por contarme. Te dejo los canales oficiales 👇';
+    box.appendChild(ack);
+    const rr = b.getBoundingClientRect();
+    if (b.dataset.rate === 'si') { mood('happy', 1500); burst(rr.left + rr.width / 2, rr.top, ['❤️','🐾','💛'], 12); buzz(15); }
+    else { mood('sad', 1800); }
+    if (b.dataset.rate === 'no') channels('request');
+  });
+}
+thread.addEventListener('click', e => { const a = e.target.closest('.again'); if (a) a.closest('.msg').classList.remove('old'); });
+
+/* ---------- canales oficiales ---------- */
+function channels(reason){
+  const msgs = {
+    low: `¡Guau! 🐶 Esa pregunta es muy puntual y prefiero <b>no inventarte datos</b>. El equipo de la FESC te lo responde con seguridad:`,
+    private: `🔒 Eso es sobre tu <b>información personal</b> y yo no accedo a datos privados. Puedes verlo tú mismo en <b>SIPAES</b> o preguntarle al equipo de la FESC:`,
+    request: `¡Claro${nm()}! 🐾 Aquí tienes los canales oficiales para hablar con una persona de la FESC:`
+  };
+  botMsg(`<p>${msgs[reason] || msgs.request}</p>${CHANNELS_HTML}`);
+  setSugg(['nuevo', 'sipaes', 'atencion']);
+}
+
+/* =====================================================================
+   RINGO CONVERSACIONAL (respuestas automáticas, sin internet)
+   ===================================================================== */
+let userName = '', lastTopic = null; const lastPicks = {};
+const vary = (key, arr) => { let i = Math.floor(Math.random() * arr.length); if (arr.length > 1 && i === lastPicks[key]) i = (i + 1) % arr.length; lastPicks[key] = i; return arr[i]; };
+const nm = (pre = ', ') => userName ? pre + userName : '';
+const GREET = new Set(['hola','buenas','buenos','dias','tardes','noches','hey','saludos','holi','que','tal','ringo','feski','guau','hello','ola']);
+const THANKS = new Set(['gracias','muchas','mil','ok','vale','listo','perfecto','genial','chevere','bueno','super','bacano']);
+const BYE = new Set(['chao','adios','bye','hasta','luego','pronto','nos','vemos','me','voy']);
+const PRIVATE = /\b(cuales son|dime|dame|revisa|consulta(me)?|sabes|cuanto (es|tengo))\s+(mis?|mi)\s+(notas?|calificacion\w*|saldo|deuda|promedio)\b|\bcuanto debo\b|\bmi (cedula|documento de identidad|contrasena)\b/;
+const UNI_WORDS = /\b(fesc|universidad|semestre|profe|profesor|docente|clase|clases|carrera|materia|certificado|grado|cupo|horario|salon|coordinador|director|bienestar|egresado|practica|tesis|carne|matricul\w*|admision\w*|beca|nota|sede|estudiante)\b/;
+const RX = {
+  name: /\b(?:me llamo|mi nombre es)\s+([a-záéíóúñ]+)/i,
+  howAreYou: /\b(como (estas|esta|te va|vas|amaneciste|andas|sigues|te sientes)|que tal( estas)?|todo bien\??$|que mas)\b/,
+  feelGood: /^(bien|muy bien|todo bien|excelente|super|genial|chevere|bacano|de maravilla|bien gracias|normal|aca bien)\b/,
+  feelBad: /\b(mal|cansad[oa]|estresad[oa]|triste|aburrid[oa]|agotad[oa]|preocupad[oa]|nervios[oa]|ansios[oa]|desmotivad[oa]|frustrad[oa]|perdid[oa]|no entiendo nada|asustad[oa])\b/,
+  who: /\b(quien|que) eres\b|\beres (un |una )?(bot|robot|perro|humano|real|ia|inteligencia artificial)\b|\bquien es ringo\b|\bcomo te llamas\b|\bque raza\b/,
+  help: /\b(que (sabes|puedes) hacer|en que me (ayudas|puedes ayudar)|que temas|de que sabes|ayudame|ayuda|menu|que preguntas|que te puedo preguntar)\b/,
+  joke: /\b(chiste|algo gracioso|hazme reir|cuentame algo)\b/,
+  insult: /\b(tonto|estupido|inutil|bruto|no sirves|feo)\b/,
+  love: /\b(te quiero|te amo|eres (lindo|bonito|genial|el mejor|tierno|un amor)|que lindo|que tierno)\b/,
+  explainAgain: /\b(no entendi|no entiendo|explica(me)? (mejor|otra vez|de nuevo)|mas detalle\w*|paso a paso|repite|otra vez|como asi|para que sirve|que es eso|como funciona eso)\b/,
+  followUp: /^(y |eso|ese|esa|ahi|alli|tambien|entonces|ok y|vale y|y si)/,
+  yes: /^(si|sii+|claro|dale|ok|okay|listo|de una|por favor|porfa|obvio)\b/,
+  no: /^(no|nop|nel|no gracias|ya no|nada)\b/
+};
+const JOKES = [
+  '¿Por qué los perros no olvidan la contraseña de SIPAES? ¡Porque la tienen bien <i>enterrada</i> en la memoria! 🦴😄',
+  '¿Sabes por qué siempre llego temprano a clase? Porque nunca pierdo el <i>rastro</i> del calendario académico 🐾',
+  'Un nuevo le pregunta a Ringo: "¿Qué estudias?". Y Ringo responde: "Ingeniería de <i>huesos</i>… digo, de Software" 🐶💻'
+];
+function say(html){ botMsg(`<p>${html}</p>`); }
+
+function respond(text){
+  const n = norm(text), words = n.split(' ').filter(Boolean);
+  const mName = text.match(RX.name);
+  if (mName) userName = mName[1].charAt(0).toUpperCase() + mName[1].slice(1).toLowerCase();
+  if (PRIVATE.test(n)) { channels('private'); return; }
+  const list = rank(text), top = list[0] || { entry: null, S: 0 }, second = list[1];
+  const hasGreeting = words.some(w => ['hola','buenas','buenos','hey','holi','saludos','ola'].includes(w));
+  registro.push({ consulta: text, categoria: top.entry && top.S >= THRESHOLD ? top.entry.cat : null, score: +top.S.toFixed(2), motor: 'local' });
+
+  if (RX.howAreYou.test(n) && words.length <= 7 && !(top.entry && top.S >= 0.9 && !/^(hola|buenas|hey)/.test(n))) { say(vary('how', [
+    `¡Guau, muy bien${nm()}! 🐾 Hoy amanecí con energía de cachorro y la corona bien puesta 👑. ¿Y tú cómo vas?`,
+    `¡Súper bien, gracias por preguntar${nm()}! Estuve paseando por el campus saludando a todos 🐶. ¿Y tú qué tal?`,
+    `Feliz de la vida, moviendo la cola 🐾. ¿Cómo te ha ido a ti${nm()}?`])); return; }
+  if (/\b(nuevo|nueva|primer semestre|primipar[oa]|recien (llegue|entre))\b/.test(n) && (RX.feelBad.test(n) || /\b(no se nada|no entiendo|perdid[oa]|que hago|ayuda)\b/.test(n))) {
+    answer(BY_ID.nuevo, '', vary('lost', [`Tranqui${nm()}, a todos nos pasó al comienzo 🐶. Vamos por partes; estos son tus primeros pasos:`, `¡Te damos la bienvenida a la manada${nm()}! 🐾 Es normal sentirse así al inicio. Empieza por aquí:`])); return; }
+  if (/\b(ya me gradue|soy egresad[oa]|soy graduad[oa]|ya me gradu[eé])\b/.test(n)) { answer(BY_ID.egresados, hasGreeting ? '¡Hola! ' : ''); return; }
+  if (top.entry && top.S >= THRESHOLD) {
+    if (top.entry.type === 'channels') { channels('request'); return; }
+    answer(top.entry, hasGreeting ? vary('hiTopic', [`¡Hola${nm()}! 🐾 `, `¡Guau, hola${nm()}! `]) : ''); return;
+  }
+  if (mName && words.length <= 6) { say(vary('name', [`¡Mucho gusto, ${userName}! 🐶 Yo soy Ringo 👑. ¿Recién llegas a la FESC? Pregúntame lo que necesites.`, `¡Guau, qué bonito nombre, ${userName}! 🐾 Cuéntame, ¿qué duda tienes de la universidad?`])); return; }
+  if (RX.howAreYou.test(n)) { say(vary('how', [
+    `¡Guau, muy bien${nm()}! 🐾 Hoy amanecí con energía de cachorro y la corona bien puesta 👑. ¿Y tú cómo vas?`,
+    `¡Súper bien, gracias por preguntar${nm()}! Estuve paseando por el campus saludando a todos 🐶. ¿Y tú qué tal?`,
+    `Feliz de la vida, moviendo la cola 🐾. ¿Cómo te ha ido a ti${nm()}?`])); return; }
+  if (RX.feelBad.test(n)) { say(vary('bad', [
+    `Uy${nm()}, te entiendo 🐶. Empezar en la universidad abruma a cualquiera. Vamos paso a paso: dime qué es lo que más te preocupa y lo resolvemos juntos.`,
+    `Te mando un abrazo perruno 🐾. Aquí tienes apoyo: en la FESC está <b>Bienestar Universitario</b> para apoyarte, y yo te ayudo con cualquier trámite que te tenga así.`]));
+    topicChips(['nuevo', 'bienestar']); return; }
+  if ((RX.feelGood.test(n) || words.length <= 5) && /\by (tu|usted)\b/.test(n)) { say(vary('goodYou', [`¡Yo también, gracias${nm()}! 🐾 Moviendo la cola como siempre. ¿Qué necesitas de la FESC?`, `¡Muy bien también! 🐶 Gracias por preguntar. ¿En qué te ayudo hoy?`])); return; }
+  if (RX.feelGood.test(n) || (words.length <= 4 && /\bbien\b/.test(n))) { say(vary('good', [`¡Qué bueno${nm()}! Me alegra un montón 🐾. ¿En qué te puedo ayudar?`, `¡Guau, me encanta escuchar eso! 🐶 Pregúntame lo que necesites.`])); return; }
+  if (words.length && words.every(w => GREET.has(w))) { say(vary('hi', [
+    `¡Guau, hola${nm()}! 🐶 ¿Recién llegas a la FESC o ya llevas tiempo? Cuéntame qué necesitas.`,
+    `¡Hola, hola${nm()}! 🐾 Aquí Ringo, listo para ayudarte.`,
+    `¡Buenas${nm()}! 👑 Pregúntame lo que quieras de la universidad.`])); return; }
+  if (words.some(w => w === 'gracias') && words.every(w => THANKS.has(w) || STOP.has(w) || GREET.has(w))) { say(vary('thanks', [`¡De nada${nm()}! 🐾 Para eso estoy.`, `¡Con gusto! Muevo la cola de felicidad 🐶`, `¡A la orden${nm()}! Si te surge otra duda, aquí estoy 👑`])); return; }
+  if (words.some(w => ['chao','adios','bye','hasta','luego','vemos','voy'].includes(w)) && words.every(w => BYE.has(w) || STOP.has(w))) { say(vary('bye', [`¡Chao${nm()}! 🐾 Fue un gusto. Aquí estaré cuando me necesites. ¡Éxitos en la FESC! 👑`, `¡Hasta pronto! 🐶 Recuerda que respondo a cualquier hora.`])); return; }
+  if (/\b(robot|bot|ia|inteligencia artificial|humano|real)\b/.test(n) && RX.who.test(n)) { say(`Te soy honesto${nm()} 🐶: soy un asistente virtual, un programa del prototipo ChatBase FESC con la personalidad de Ringo. No soy una persona, pero conozco los trámites de la universidad. Si necesitas hablar con alguien, te paso los canales oficiales 🐾.`); return; }
+  if (RX.who.test(n)) { say(`¡Guau! 👑 Soy <b>Ringo</b>, la mascota de la FESC: un perro mestizo de pastor alemán, negro y fuego, a quien llaman <i>el verdadero dueño de la FESC</i>. Si alguna vez estudiaste o trabajaste aquí, seguro te cruzaste conmigo. En este prototipo te oriento sobre la universidad y, si no sé algo, te llevo a los canales oficiales en vez de inventar 🐾.`); return; }
+  if (RX.joke.test(n)) { say(vary('joke', JOKES)); return; }
+  if (RX.love.test(n)) { say(vary('love', ['¡Awww! 🥹🐶 Me hiciste mover la cola. Yo también te quiero, familia FESC 🐾', '¡Guau, gracias! Me pongo colorado debajo del pelaje 😊'])); return; }
+  if (RX.insult.test(n)) { say('Calma, aquí no muerdo 🐶. Puede que no haya entendido bien. ¿Me lo cuentas de otra forma? Si prefieres, te paso con una persona de la FESC.'); return; }
+  if (lastTopic && RX.explainAgain.test(n)) { answer(lastTopic, '', vary('again', [`¡Claro! Te lo explico con más calma 🐾`, `Va de nuevo, paso a paso 🐶`])); return; }
+  if (lastTopic && RX.followUp.test(n) && (!top.entry || top.S < 0.5)) {
+    const merged = rank(text + ' ' + lastTopic.kw.slice(0, 3).join(' '))[0];
+    if (merged && merged.S >= THRESHOLD && merged.entry !== lastTopic && !merged.entry.type) { answer(merged.entry); return; }
+    say(`Sobre <b>${esc(lastTopic.short)}</b> te conté lo que sé con certeza 🐾. Ese detalle puntual no lo tengo confirmado:`); channels('request'); return;
+  }
+  if (RX.yes.test(n) && words.length <= 3) { say(vary('yes', ['¡Perfecto! 🐾 Dime qué necesitas y lo buscamos.', '¡Dale! Escribe tu duda y la olfateo 🐶'])); return; }
+  if (RX.no.test(n) && words.length <= 3) { say(vary('no', ['Listo, sin problema 🐾. Aquí estaré si me necesitas.', 'Está bien. Si después te surge algo, solo escríbeme 🐶'])); return; }
+  if (RX.help.test(n)) {
+    say(`¡Claro${nm()}! 🐾 Puedo ayudarte con <b>${KB.length} temas</b>: primeros pasos, SIPAES, aula virtual, correo, horario, notas, faltas, materias, pagos, becas, certificados, carné, cancelar o aplazar, prácticas, grado, bienestar y más. También puedes ver todo en la pestaña <b>Guía</b>.`);
+    topicChips(['nuevo', 'sipaes', 'notas', 'pagos']); return;
+  }
+  if (top.entry && top.S >= 0.4 && !top.entry.type) {
+    const opts = [top, second, list[2]].filter(x => x && x.entry && x.S >= 0.3 && !x.entry.type).map(x => x.entry);
+    say(vary('clarify', [`Mmm, creo que entiendo${nm()} 🐶 ¿Te refieres a alguno de estos?`, `Quiero darte la respuesta correcta 🐾. ¿Hablas de esto?`]));
+    topicChips(opts.map(o => o.id)); return;
+  }
+  if (UNI_WORDS.test(n)) { channels('low'); return; }
+  say(vary('off', [`Jaja, de eso no sé mucho${nm()} 🐶. Lo mío es la FESC: trámites, plataformas, notas, pagos… ¿Te ayudo con algo de eso?`, `¡Guau! Esa pregunta me deja con la oreja parada 🐾. Pregúntame cualquier cosa de la universidad y te ayudo.`]));
+  topicChips(['nuevo', 'sipaes', 'pagos']);
+}
+
+/* =====================================================================
+   IA EN LÍNEA (opcional): cuando la app se abre en claude.ai con sesión
+   iniciada, Ringo redacta con IA usando esta misma base de conocimiento.
+   Si no está disponible, responde el motor automático de arriba.
+   ===================================================================== */
+let ai = null, convo = [], aiCtl = null;
+const aiMode = $('#aiMode');
+const setAIMode = on => { aiMode.textContent = on ? 'En línea · IA conversacional' : 'En línea · Respuestas automáticas'; };
+(async () => { try { if (window.claude && typeof window.claude.use === 'function') ai = await window.claude.use('sample'); } catch { ai = null; } setAIMode(!!ai); })();
+const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const KB_TEXT = KB.filter(e => !e.type).map(e => `[${e.id}] ${e.q}${e.info ? '\n  Info: ' + strip(e.info) : ''}${e.steps ? '\n  Pasos: ' + e.steps.map((s, i) => (i + 1) + ') ' + strip(s)).join(' ') : ''}${e.tip ? '\n  Consejo: ' + strip(e.tip) : ''}\n  Dónde: ${e.link.path}`).join('\n');
+const AI_RULES = `Eres Ringo, la mascota de la FESC (Fundación de Estudios Superiores Comfanorte, institución de educación superior privada y sin ánimo de lucro de Cúcuta y la Provincia de Ocaña, Colombia): un perro mestizo de pastor alemán, negro y fuego, con corona, "el verdadero dueño de la FESC". Respondes en la app móvil del prototipo ChatBase FESC. Tu público principal son estudiantes NUEVOS que llegan sin saber nada de la universidad.
+PERSONALIDAD: cálido, paciente y natural; nada robótico; explicas términos (SIPAES, crédito, corte, propedéutico) como a alguien que nunca los ha oído. Toque perruno con moderación (algún "¡guau!" o 🐾). Español de Colombia, tuteo, frases cortas.
+LO QUE SABES (información pública; úsala como base):
+${KB_TEXT}
+Contacto oficial: PBX +57 607 5880091 ext. 101, 102 y 103; celulares 312 354 1578 / 313 386 0356; www.fesc.edu.co.
+REGLAS: responde cualquier duda sobre la vida en la universidad. Si es un trámite, máximo 5 pasos numerados. No inventes datos concretos que no estén arriba (valores, fechas, direcciones, nombres, correos, requisitos puntuales): dilo con honestidad y orienta a los canales oficiales. No pidas ni repitas datos personales. Si la pregunta no es de la universidad, responde breve y amable y vuelve a ofrecer ayuda. No escribas enlaces. Sé breve: 2 a 5 frases o una lista corta.
+FORMATO: texto plano; puedes usar **negrita** y listas "1." o "-". Al final, en una línea aparte, UNA etiqueta: [[tema:ID]] si trata un tema de la lista, [[canales]] si necesita hablar con alguien o no tienes el dato, [[charla]] si fue conversación general.`;
+const stripMarkers = s => s.replace(/\[\[[^\]]*\]\]/g, '').replace(/\[\[[^\]]*$/, '').trim();
+function mdLite(src){
+  const inline = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  let html = '', list = null; const close = () => { const c = list === 'ol' ? '</ol>' : list === 'ul' ? '</ul>' : ''; list = null; return c; };
+  for (const raw of esc(src).split('\n')) {
+    const l = raw.trim(); let m;
+    if ((m = l.match(/^(\d+)[.)]\s+(.*)/))) { if (list !== 'ol') { html += close() + '<ol class="steps">'; list = 'ol'; } html += `<li><span>${inline(m[2])}</span></li>`; }
+    else if ((m = l.match(/^[-•*]\s+(.*)/))) { if (list !== 'ul') { html += close() + '<ul class="ai-list">'; list = 'ul'; } html += `<li>${inline(m[1])}</li>`; }
+    else if (!l) html += close(); else html += close() + `<p>${inline(l)}</p>`;
+  }
+  return html + close();
+}
+function rememberLocal(){ const b = $$('#thread .msg.bot .bubble'); const l = b[b.length - 1]; if (l) convo.push({ role: 'assistant', content: l.innerText.slice(0, 700) }); }
+async function aiRespond(text, q, t){
+  const ctl = new AbortController(); aiCtl = ctl;
+  let node = null, body = null;
+  const show = full => {
+    if (!node) { t.remove(); node = botMsg('<div class="ai-body"></div>'); body = node.querySelector('.ai-body'); anchor = q; scrollDown(); }
+    body.innerHTML = mdLite(stripMarkers(full));
+  };
+  try {
+    const res = await ai([{ role: 'user', content: AI_RULES }, ...convo.slice(-12)], { modelTier: 'quick', cache: false, signal: ctl.signal, onText: ({ text: f }) => show(f) });
+    if (ctl.signal.aborted) return;
+    show(res.text);
+    const m = res.text.match(/\[\[\s*(tema|canales|charla)\s*(?::\s*([a-z0-9]+))?\s*\]\]/i);
+    const clean = stripMarkers(res.text); convo.push({ role: 'assistant', content: clean });
+    const kind = m ? m[1].toLowerCase() : 'charla', e = m && m[2] ? BY_ID[m[2].toLowerCase()] : null;
+    registro.push({ consulta: text, categoria: e ? e.cat : kind, motor: 'IA' });
+    anchor = q;
+    if (kind === 'tema' && e && !e.type) { lastTopic = e; body.insertAdjacentHTML('beforeend', officialHTML(e) + RATING_HTML); bindRating(node); setSugg((e.related || []).concat(['contacto']).slice(0, 4)); }
+    else if (kind === 'canales' || (e && e.type)) { body.insertAdjacentHTML('beforeend', CHANNELS_HTML); scrollDown(); }
+    else scrollDown();
+  } catch (err) {
+    if (err && err.code === 'cancelled') { if (node) node.remove(); else t.remove(); return; }
+    if (err && ['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','session_expired'].includes(err.code)) { ai = null; setAIMode(false); }
+    if (node && err && err.text) { body.innerHTML = mdLite(stripMarkers(err.text)) + '<p style="font-size:12px;color:var(--muted)">Se cortó la respuesta. Pregúntame de nuevo 🐾</p>'; return; }
+    if (node) node.remove(); else t.remove();
+    anchor = q; respond(text); rememberLocal();
+  }
+}
+
+/* ---------- envío ---------- */
+function ask(text){
+  text = String(text).trim();
+  if (!text || busy) return;
+  if (!$('#chat').classList.contains('on')) go('chat');
+  busy = true; disableOldChips();
+  $$('.answer', thread).forEach(a => a.closest('.msg').classList.add('old'));
+  const q = userMsg(text);
+  mood('think');
+  const t = typing();
+  convo.push({ role: 'user', content: text });
+  if (ai && !PRIVATE.test(norm(text))) { aiRespond(text, q, t).finally(() => { busy = false; afterReply(); }); return; }
+  setTimeout(() => { t.remove(); anchor = q; respond(text); rememberLocal(); busy = false; afterReply(); }, 650 + Math.random() * 500);
+}
+const form = $('#form');
+const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; input.style.overflowY = input.scrollHeight > 120 ? 'auto' : 'hidden'; sendBtn.disabled = !input.value.trim(); };
+input.addEventListener('input', () => { grow(); if (!busy) mood(input.value.trim() ? 'listen' : null); });
+input.addEventListener('blur', () => { if (curMood === 'listen') mood(null); });
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; if (!v.trim() || busy) return; input.value = ''; grow(); ask(v); });
+
+renderChecklist();
+/* =====================================================================
+   INTERACTIVIDAD: estados de ánimo de Ringo, avisos, efectos y datos
+   deslizables.
+   ===================================================================== */
+let curMood = null, moodTimer = 0;
+function mood(m, ms){
+  clearTimeout(moodTimer); curMood = m;
+  $$('.rg-av.live:not([data-lock])').forEach(n => {
+    if (!m) { delete n.dataset.mood; return; }
+    if (m === 'happy') { delete n.dataset.mood; void n.offsetWidth; }
+    n.dataset.mood = m;
+  });
+  if (m && ms) moodTimer = setTimeout(() => mood(null), ms);
+}
+function afterReply(){ const l = $$('#thread .msg.bot').pop(); if (l && l.querySelector('.channels')) mood(null); else mood('happy', 1100); }
+const buzz = pat => { try { if (navigator.vibrate) navigator.vibrate(pat); } catch {} };
+function burst(x, y, set, n = 12){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement('span'); f.className = 'fx'; f.textContent = set[i % set.length];
+    f.style.left = (x - 10) + 'px'; f.style.top = (y - 10) + 'px'; document.body.appendChild(f);
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 90, dx = Math.cos(a) * d, dy = Math.sin(a) * d - 40;
+    f.animate([
+      { transform: 'translate(0,0) scale(.5)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) scale(1.1) rotate(${(Math.random() - .5) * 90}deg)`, opacity: 1, offset: .6 },
+      { transform: `translate(${dx}px,${dy + 60}px) scale(.8)`, opacity: 0 }
+    ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => f.remove();
+  }
+}
+let toastT = 0;
+function toast(html, ms = 3000){
+  $('#toastTxt').innerHTML = html; const t = $('#toast');
+  t.style.bottom = $('#chat').classList.contains('on') ? 'calc(150px + env(safe-area-inset-bottom,0px))' : '';
+  t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+/* ---------- acariciar a Ringo ---------- */
+const PETS = ['¡Guau! 🐶 Me encanta que me acaricien.', '¡Eso, detrás de la oreja! 🐾', 'Soy el verdadero dueño de la FESC 👑, pero comparto el campus contigo.',
+  '¿Sabías que los perros entendemos muchas palabras? Yo me sé todas las de la FESC 🐶', '¡Grrr… de cariño! 😄', 'Si tienes una duda, toca el botón del centro y hablamos 🐾',
+  'Mi corona es de verdad… bueno, eso digo yo 👑😄'];
+let pets = 0;
+document.addEventListener('click', e => {
+  const p = e.target.closest('.pet'); if (!p) return;
+  pets++; const h = $('#petHint'); if (h) h.remove(); buzz(12); mood('happy', 1300);
+  const r = p.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .3, ['❤️', '🐾'], 6);
+  toast(pets === 7 ? '¡Me vas a gastar el pelaje! 😄 Mejor pregúntame algo de la FESC 🐾' : vary('pet', PETS));
+});
+const hr = new Date().getHours();
+$('#hello').textContent = hr < 12 ? '¡Buenos días! ☀️' : hr < 19 ? '¡Buenas tardes! 👋' : '¡Buenas noches! 🌙';
+
+/* ---------- datos de Ringo (carrusel deslizable) ---------- */
+const TIP_IDS = ['nuevo', 'horario', 'calendario', 'correo', 'credito', 'perder', 'docente', 'clave', 'bienestar', 'cancelar'];
+const tipList = TIP_IDS.map(id => BY_ID[id]).filter(e => e && e.tip);
+const tipsEl = $('#tips');
+tipsEl.innerHTML = tipList.map(e => `<div class="card tipc"><span class="lbl"><span class="ms fill" style="font-size:15px">pets</span>Dato de Ringo · ${esc(CATS[e.cat].name)}</span><p>${e.tip}</p><button type="button" data-ask="${e.id}">${esc(e.short)}<span class="ms" style="font-size:16px">arrow_forward</span></button></div>`).join('');
+$('#tipDots').innerHTML = tipList.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+const tipW = () => tipsEl.firstElementChild ? tipsEl.firstElementChild.offsetWidth + 10 : 1;
+const tipIndex = () => Math.round(tipsEl.scrollLeft / tipW());
+tipsEl.addEventListener('scroll', () => { const k = tipIndex(); $$('#tipDots i').forEach((d, i) => d.classList.toggle('on', i === k)); }, { passive: true });
+$('#tipNext').addEventListener('click', () => { const k = (tipIndex() + 1) % tipList.length; tipsEl.scrollTo({ left: k * tipW(), behavior: 'smooth' }); });
+
+window.ChatBaseFESC = { search, rank, registro, KB, setAI(fn){ ai = fn; setAIMode(!!fn); }, ask, go, mood };
+})();
+</script>
+
+</body></html>
